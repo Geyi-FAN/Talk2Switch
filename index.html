@@ -9,6 +9,8 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
 <title>Speak, Plan, Switch · SHINE</title>
 <meta name="description" content="Explore Talk2Switch and SHINE through real robot demonstrations of spoken requests, mid-task revisions and visual question answering.">
 <link rel="icon" href="brand/shine-mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="videos/featured/multi-turn-natural.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="videos/intro/poster.jpg">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="project.css">
 <link rel="stylesheet" href="act.css">
@@ -90,7 +92,7 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
   <div class="eyebrow"><span class="film-clock"><span>00:00</span> / 03:40</span><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
 </div>
 <div class="showcase" data-feedback="ring">
-  <div class="film">
+  <div class="film" style="background:#161126 url(videos/intro/poster.jpg) center/cover no-repeat">
     <video id="overview" controls playsinline preload="metadata" src="videos/intro/SHINE-project.mp4" poster="videos/intro/poster.jpg" aria-label="SHINE project video, Speak, Plan, Switch"></video>
     <button class="cover" hidden aria-label="Play project video"><span class="play"></span></button>
   </div>
@@ -281,7 +283,7 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
 <section class="theatre" id="stage">
 <div class="director"><div class="left">
 <div class="screen" id="screen">
-<video id="film" preload="metadata" playsinline muted aria-label="Real-robot Object Restoration replay" src="replay/sony-sync.mp4"></video>
+<video id="film" preload="metadata" playsinline muted poster="replay/poster.jpg" aria-label="Real-robot Object Restoration replay" src="replay/sony-sync.mp4"></video>
 <video id="tracks" data-aux muted playsinline hidden preload="none" src="replay/rgbd.mp4"></video><span id="viewnote" hidden></span><canvas id="large" width="640" height="360" hidden></canvas>
 <div id="markup"><svg id="arrowpath" viewBox="0 0 960 540"><path id="direction" fill="none" stroke="#ffe6a7" stroke-width="3.5" stroke-dasharray="9 9"/></svg>
 <div class="pin" id="pinOrange"><b></b></div><div class="pin cyan right" id="pinBowl"><b></b></div><div class="pin refpoint" id="target"><b></b></div></div>

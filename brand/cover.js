@@ -30,7 +30,12 @@
   }
 
   const reel = document.querySelector('.showreel');
+  const frame = reel.querySelector('.reel-frame');
   const film = reel.querySelector('video');
+  const markReady = () => { if (film.readyState >= 2) frame.classList.add('ready'); };
+  film.addEventListener('loadeddata', markReady);
+  film.addEventListener('playing', markReady);
+  markReady();
   const seek = reel.querySelector('input');
   const toggle = reel.querySelector('.reel-toggle');
   const audio = reel.querySelector('.reel-sound');

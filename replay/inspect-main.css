@@ -1,0 +1,41 @@
+.inspect>.decktop,#telemetry>.decktop {flex-wrap:wrap;row-gap:7px}
+.inspect>.decktop span,#telemetry>.decktop span {white-space:normal;max-width:100%;border-radius:12px}
+#values b {font-size:clamp(10px,3.9cqw,14px)}
+@container (max-width:375px) {
+  #reader {padding:12px}
+  .switches {display:flex;gap:1px}
+  .switches button {flex:auto;font-size:11px;padding:6px 3px}
+  #calls button {font-size:12px}
+  #values b {font-size:clamp(10px,4.3cqw,13px)}
+  .telegrid>* {min-width:0}
+}
+.phasebox{margin:12px 0 10px}
+#phases{display:flex;align-items:stretch;gap:2px;height:26px;padding:2px;border-radius:10px;background:var(--lav);border:1px solid var(--edge);overflow:hidden;touch-action:pan-y}
+#phases i{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;border-right:0;border-radius:6px;font-size:10.5px;font-weight:700;line-height:1;letter-spacing:-.02em;cursor:pointer;transition:flex-grow .18s ease,background-color .15s,color .15s,box-shadow .15s}
+#phases i:hover{flex-grow:1.35}
+#phases i.active{flex-grow:1.65;box-shadow:0 2px 6px -2px color-mix(in srgb,var(--phase) 75%,black)}
+#phasekey{margin-top:6px;font-size:11.5px;gap:4px 10px}
+#phasekey i{width:8px;height:8px;border-radius:999px}
+:host(#trace) .msg{grid-template-columns:56px 94px minmax(0,1fr)}
+.mem-row{padding:4px 7px}
+.mem-row canvas{position:static;cursor:default;width:44px;height:32px;background:var(--edge);border-radius:5px;border:1.5px solid color-mix(in srgb,var(--edge) 90%,transparent);flex:none;display:block;transition:border-color .18s,box-shadow .18s}
+.mem-row.active canvas{border-color:var(--ep);box-shadow:0 0 0 2px color-mix(in srgb,var(--ep) 18%,transparent)}
+.mem-row.ok canvas{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 18%,transparent)}
+#revision{font-variant-numeric:tabular-nums}
+@container (max-width:970px) {
+ :host(#trace) .msg{grid-template-columns:52px 80px minmax(0,1fr)}
+}
+@container (max-width:540px) {
+ #phases{height:22px;gap:1.5px}
+ #phases i{font-size:9px}
+}
+@container (max-width:440px) {
+ #phases{height:18px;gap:1px}
+ #phases i{font-size:0;border-radius:4px}
+ #phases i.active{font-size:9px;flex-grow:2.4}
+ :host(#trace) .msg{grid-template-columns:49px minmax(0,1fr)}
+ :host(#trace) .msg span{grid-column:2}
+ .mem-row{gap:5px;flex-wrap:wrap}
+ .mem-row canvas{width:36px;height:26px}
+ .mem-row span{min-width:59px}
+}

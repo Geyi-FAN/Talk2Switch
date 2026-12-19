@@ -1,0 +1,158 @@
+#citation .w {max-width:860px}
+[data-mode=dark] #citation .resources a:not(.primary) {background:var(--card)}
+
+/* Keep the two instructions together when playback switches modes. */
+#rr-stage .rr-contract {
+  padding:50px 22px 16px;
+  background:linear-gradient(transparent,rgba(14,12,34,.78) 49%,rgba(14,12,34,.92));
+  text-align:left;
+  line-height:1.3;
+}
+.rr-contract>div {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:baseline;
+  width:fit-content;
+  margin:auto;
+  gap:5px 14px;
+}
+#rr-stage .rr-contract b {
+  font-size:clamp(11px,1.15cqw,14px);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:#ddd6ff;
+}
+#rr-stage .rr-contract b:last-of-type {color:#80f6d8}
+#rr-stage .rr-contract span {
+  font-size:clamp(14px,1.5cqw,18px);
+  max-height:none;
+  overflow:visible;
+  opacity:1;
+  color:#f2efff;
+}
+#rr-stage .rr-contract strong {
+  display:block;
+  font-size:clamp(16px,1.9cqw,23px);
+  margin:0;
+  line-height:1.24;
+  font-weight:620;
+}
+#rr-stage.rr-solo .rr-contract {position:relative;background:#211e36;padding:13px 18px}
+.rr-cinema:is(:fullscreen,.rr-wide) #rr-stage.rr-solo:has(.rr-contract) {
+  width:min(100%,calc((100dvh - 210px) * 1.77778));
+}
+@container (max-width:700px) {
+  #rr-stage .rr-contract,#rr-stage.rr-solo .rr-contract {padding:12px;background:#211e36}
+  .rr-contract>div {gap:6px 9px}
+  #rr-stage .rr-contract b {font-size:10px}
+  #rr-stage .rr-contract span {font-size:12px;text-wrap:pretty}
+  #rr-stage .rr-contract strong {font-size:14px}
+  .rr-cinema:is(:fullscreen,.rr-wide) #rr-stage.rr-solo:has(.rr-contract) {
+    width:min(100%,calc((100dvh - 220px) * 1.46));
+  }
+}
+
+/* The three denominators distinguish manipulation from concurrent questions. */
+.rr-totals {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  align-items:center;
+  background:var(--orb);
+  border-radius:11px;
+  padding:14px 0;
+  color:var(--mute);
+  font-size:13px;
+  font-weight:550;
+  text-align:center;
+  line-height:1.35;
+  margin-bottom:12px;
+}
+.rr-totals>div+div {border-left:1px solid color-mix(in srgb,var(--aqua) 26%,transparent)}
+.rr-totals b {display:block;color:var(--aqua);font-size:26px;letter-spacing:-.04em}
+.rr-totals small {font-weight:550;font-size:.7em;letter-spacing:0}
+.rr-spoken table {height:100%;line-height:1.3;table-layout:fixed}
+.rr-spoken table :is(td,th) {border-color:var(--line);padding:7px 0}
+.rr-spoken table th:first-child {width:43%;text-align:left}
+.rr-spoken table th:nth-child(2) {width:23%}
+.rr-spoken table td {color:var(--mute)}
+.rr-spoken td b {
+  display:inline-block;
+  padding:0 4px 5px;
+  min-width:39px;
+  font-weight:620;
+  color:var(--ink);
+  background:linear-gradient(90deg,var(--aqua) var(--hit),var(--line) var(--hit)) bottom/100% 3px no-repeat;
+}
+.rr-spoken table tbody tr:last-child>* {border-bottom:none}
+.rr-spoken table tbody tr:last-child th {color:var(--aqua);font-weight:600}
+@media(max-width:980px) {
+  .rr-spoken table thead th {font-size:12px}
+  .rr-spoken table tbody th {font-size:13px}
+}
+@media(max-width:460px) {
+  .rr-totals {font-size:11.5px;padding:11px 0;grid-template-columns:1fr .85fr 1.25fr}
+  .rr-totals b {font-size:22px}
+  .rr-spoken table :is(th,td) {font-size:12px}
+  .rr-spoken table th:first-child {width:41%}
+  .rr-spoken table th:nth-child(2) {width:24%}
+  .rr-spoken td b {min-width:31px}
+}
+@media(max-width:360px) {
+  .rr-spoken table thead th,.rr-totals {font-size:10.5px}
+}
+
+/* Keep the work surface clear of the dialogue. Fade the unused wall into the chat. */
+#rr-stage.rr-conversation {background:#18162c;container-type:inline-size}
+#rr-stage.rr-conversation .rr-pane {aspect-ratio:16/9}
+#rr-stage.rr-conversation video {width:81%;height:100%;object-position:93% 50%}
+.rr-conversation .rr-pane::before {
+  background:linear-gradient(90deg,transparent 61%,#18162c91 71%,#18162c 81%),
+    linear-gradient(180deg,#13112690,transparent 22%)
+}
+#real-robot .rr-conversation .rr-center {left:35%}
+.rr-conversation .rr-label {right:1.8cqw}
+#rr-stage .rr-chat {
+  position:absolute;inset:clamp(54px,6.8cqw,90px) 0 1.5cqw auto;width:32%;padding:6px 1.6cqw;
+  overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff48 transparent;cursor:auto;
+  display:flex;flex-direction:column;gap:clamp(9px,1.3cqw,21px);mask-image:linear-gradient(transparent,#000 6px)
+}
+#real-robot .rr-turn {
+  display:flex;align-items:flex-start;gap:.65cqw;text-align:left;font-size:clamp(13px,1.4cqw,22px);
+  line-height:1.38;color:white;flex-shrink:0
+}
+.rr-turn img {width:clamp(25px,3cqw,42px);aspect-ratio:1;border-radius:50%}
+.rr-shine {flex-direction:row-reverse}
+.rr-shine img {background:#e2fff9;padding:4px}
+.rr-turn>span {
+  display:block;padding:.65em .82em;max-width:83%;background:#393053f2;border-radius:3px 1em 1em;
+  border:1px solid #ffffff24;box-shadow:0 3px 12px #08051f20
+}
+.rr-shine>span {border-radius:1em 3px 1em 1em;background:#153f44f5}
+.rr-turn b {display:flex;justify-content:space-between;gap:1em;color:#d7c1ff;font-size:.85em;margin-bottom:.25em}
+.rr-shine b {color:#80f6d8}
+.rr-turn time {font:500 12px/1.35 ui-monospace,monospace;color:inherit;opacity:.92}
+.rr-turn:is([aria-current],:hover)>span {border-color:#c5a2ff;background:#50387c}
+.rr-shine:is([aria-current],:hover)>span {border-color:#70e7cd;background:#125354}
+@media (min-height:560px), (orientation:portrait) {
+@container (max-width:690px) {
+  #rr-stage.rr-conversation video {width:100%;object-position:center}
+  .rr-conversation .rr-pane::before {background:linear-gradient(#151328a1,transparent 26%,transparent 80%,#18162c70)}
+  #real-robot .rr-conversation .rr-center {left:50%}
+  #rr-stage .rr-chat {position:relative;inset:auto;width:100%;height:clamp(204px,48cqw,220px);padding:10px 12px}
+  #real-robot .rr-turn {gap:7px;font-size:13px}
+  .rr-turn>span {padding:7px 10px}
+  .rr-turn b {margin-bottom:2px}
+}
+@container (max-width:690px) {
+  .rr-cinema:is(:fullscreen,.rr-wide) #rr-stage.rr-conversation {width:min(100%,calc((100dvh - 308px)*1.77778));background:#18162c}
+}
+
+}
+@media (max-height:559px) and (orientation:landscape) {
+  #rr-stage.rr-conversation {background:#18162c}
+  #rr-stage .rr-chat {width:34%;top:46px;gap:8px}
+  #real-robot .rr-turn {font-size:12px}
+  .rr-turn img {width:21px}
+  .rr-turn>span {padding:5px 7px}
+  .rr-turn time {font-size:10px}
+}

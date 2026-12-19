@@ -1,0 +1,43 @@
+.pending-resource[aria-disabled] {
+  position:relative;
+  font:inherit;
+  font-size:14px;
+  font-weight:550;
+  white-space:nowrap;
+  cursor:default;
+}
+.resources .pending-resource {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:40px;
+  padding:0 14px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:var(--mute);
+  background:var(--card);
+}
+#citation .resources .pending-resource.primary {
+  color:white;
+  border-color:transparent;
+  background:var(--violet);
+}
+.resources .pending-resource:is(:hover,:focus-visible)::after {
+  content:"Coming soon";
+  position:absolute;
+  z-index:8;
+  inset:auto auto calc(100% + 5px) 50%;
+  transform:translateX(-50%);
+  padding:5px 9px;
+  border-radius:6px;
+  color:white;
+  background:#281e46;
+  font:500 12px/1.4 system-ui,sans-serif;
+  pointer-events:none;
+}
+#top .resources .pending-resource:hover {transform:none}
+@media(max-width:580px){
+  #top .resources {max-width:318px;margin-inline:auto}
+  .resources .pending-resource {gap:4px;font-size:12px;min-height:37px;padding:0 8px}
+  #top .resources .pending-resource {padding-inline:10px}
+}

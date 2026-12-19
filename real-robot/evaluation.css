@@ -70,6 +70,9 @@
 .rr-totals>div+div {border-left:1px solid color-mix(in srgb,var(--aqua) 26%,transparent)}
 .rr-totals b {display:block;color:var(--aqua);font-size:26px;letter-spacing:-.04em}
 .rr-totals small {font-weight:550;font-size:.7em;letter-spacing:0}
+.rr-comparison article {min-width:0}
+.rr-spoken>* {flex-shrink:0}
+.rr-table-wrap {width:100%;flex:0 0 auto;display:block}
 .rr-spoken table {width:100%;height:auto;line-height:1.3;table-layout:fixed}
 .rr-spoken table :is(td,th) {border-color:var(--line);padding:7px 0}
 .rr-spoken table th:first-child {width:43%;text-align:left}

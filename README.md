@@ -2,6 +2,7 @@
 
 Official project page for **Talk2Switch** and **SHINE** (*Speak, Plan, Switch*).
 
+**Paper:** https://arxiv.org/pdf/2612.37610  
 **Authors:** Geyi Fan*, Yuji Wang*, Yi Su, Tong Zhang, Shilin Ma, Mu Lin, Peilang Zou, Yansong Tang†  
 **Affiliation:** Tsinghua University  
 *\*Equal contribution · †Corresponding author*
@@ -47,6 +48,7 @@ Then open `http://localhost:8000/` in your browser.
                Harness for Acting on Evolving User Intent},
   author    = {Fan, Geyi and Wang, Yuji and Su, Yi and Zhang, Tong and
                Ma, Shilin and Lin, Mu and Zou, Peilang and Tang, Yansong},
+  journal   = {arXiv preprint arXiv:2612.37610},
   year      = {2026}
 }
 ```

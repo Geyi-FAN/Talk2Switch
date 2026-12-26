@@ -11,7 +11,7 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
 <link rel="icon" href="brand/shine-mark.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="videos/featured/multi-turn-natural.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="videos/intro/poster.jpg">
-<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="base.css?v=2">
 <link rel="stylesheet" href="project.css">
 <link rel="stylesheet" href="act.css">
 <link rel="stylesheet" href="demo-tabs.css">
@@ -60,7 +60,7 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
   <div class="affil-bar"><span class="affil"><img class="thu-logo" src="brand/tsinghua.svg" width="22" height="22" alt="Tsinghua University"><sup>1</sup>Tsinghua University</span><span class="author-notes"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Corresponding author</span></span></div>
 </div>
 <div class="resources">
-<button type="button" data-no-fx class="pending-resource primary" aria-disabled="true" aria-label="Paper · Coming soon"><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2zM14 2v6h5M9 12h6M9 16h5"/></svg>Paper</button>
+<a class="primary" href="https://arxiv.org/pdf/2612.37610" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2zM14 2v6h5M9 12h6M9 16h5"/></svg>Paper</a>
 <button type="button" data-no-fx class="pending-resource" aria-disabled="true" aria-label="Code · Coming soon"><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Code</button>
 <button type="button" data-no-fx class="pending-resource" aria-disabled="true" aria-label="Benchmark · Coming soon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg>Benchmark</button>
 <a href="#video"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></svg>Video</a>
@@ -413,13 +413,14 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
 
 <section class="band" id="citation"><div class="w">
 <div class="sec"><span class="n">05</span><h2>Citation</h2></div>
-<div class="resources"><button type="button" data-no-fx class="pending-resource primary" aria-disabled="true" aria-label="Paper · Coming soon">Paper</button></div>
+<div class="resources"><a class="primary" href="https://arxiv.org/pdf/2612.37610" target="_blank" rel="noopener noreferrer">Paper</a></div>
 <div id="bibtex" style="margin-top:28px">
-<div class="bib"><button class="copy" id="copyBtn" type="button">Copy</button><pre id="bibText">@article{fan2026speak,
+<div class="bib"><div class="bib-bar"><span class="bib-tag">BibTeX</span><button class="copy" id="copyBtn" type="button" aria-label="Copy BibTeX citation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy BibTeX</span></button></div><pre id="bibText">@article{fan2026speak,
   title     = {Speak, Plan, Switch: A Benchmark and Interactive Agent
                Harness for Acting on Evolving User Intent},
   author    = {Fan, Geyi and Wang, Yuji and Su, Yi and Zhang, Tong and
                Ma, Shilin and Lin, Mu and Zou, Peilang and Tang, Yansong},
+  journal   = {arXiv preprint arXiv:2612.37610},
   year      = {2026}
 }</pre></div>
 </div>
@@ -453,7 +454,27 @@ comparisons.forEach(([n,m,b,v,exp,dp],i)=>{
  if(exp!=='real')a.dataset.result=exp;
  chart.append(a);if(!i)highlight()
 });
-$('#copyBtn').onclick=()=>{const b=$('#copyBtn');navigator.clipboard?.writeText($('#bibText').textContent).then(()=>b.textContent='Copied',()=>b.textContent='Select and copy');if(!navigator.clipboard){window.getSelection().selectAllChildren($('#bibText'));b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)};
+const copyIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const checkIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
+let copyTimer=0;
+$('#copyBtn').onclick=async()=>{
+ const b=$('#copyBtn'),txt=$('#bibText').textContent.trim();
+ let ok=false;
+ if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(txt);ok=true}catch{}}
+ if(!ok){
+  const ta=document.createElement('textarea');
+  ta.value=txt;ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:-9999px;opacity:0';
+  document.body.append(ta);ta.select();ta.setSelectionRange(0,txt.length);
+  try{ok=document.execCommand('copy')}catch{}
+  ta.remove();
+ }
+ if(!ok){window.getSelection()?.selectAllChildren($('#bibText'))}
+ b.classList.toggle('copied',ok);
+ b.innerHTML=(ok?checkIcon:copyIcon)+'<span>'+(ok?'Copied!':'Select & copy')+'</span>';
+ clearTimeout(copyTimer);
+ copyTimer=setTimeout(()=>{b.classList.remove('copied');b.innerHTML=copyIcon+'<span>Copy BibTeX</span>'},2000);
+};
 }
 </script>
 <script src="rsi/rsi-main.js"></script>

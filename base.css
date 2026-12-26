@@ -148,7 +148,12 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 
 
 #abstract .w{max-width:860px}#abstract p{font-size:17.5px}
-.bib{position:relative;background:var(--lav);border-radius:12px;padding:20px;margin-top:12px}
-.bib pre{margin:0;padding-top:34px;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace}
-.copy{position:absolute;top:10px;right:10px;min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.bib{position:relative;background:var(--lav);border:1px solid var(--line);border-radius:14px;padding:14px 20px 20px;margin-top:12px}
+.bib-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.bib-tag{font:650 12px/1 var(--font,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.bib pre{margin:0;padding:0;overflow-x:auto;font:14px/1.62 "JetBrains Mono",ui-monospace,monospace;color:var(--ink)}
+.copy{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:620;cursor:pointer;transition:background-color .16s,border-color .16s,color .16s,transform .16s}
+.copy svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.copy:hover{border-color:var(--violet);color:var(--violet);background:var(--shb)}
+.copy.copied{border-color:var(--aqua);color:var(--aqua);background:var(--orb)}
 footer{background:var(--ind);color:#cfcbf3;font-size:14.5px;padding:28px 0}

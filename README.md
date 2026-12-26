@@ -40,7 +40,7 @@ Then open `http://localhost:8000/` in your browser.
 - `replay/` & `harness/` — Interactive Simulation and Real-robot SHINE agent execution replays
 - `results/` & `real-robot/` — Benchmark charts and real-robot evaluation galleries
 
-## Citation
+## BibTeX
 
 ```bibtex
 @article{fan2026speak,
@@ -49,7 +49,8 @@ Then open `http://localhost:8000/` in your browser.
   author    = {Fan, Geyi and Wang, Yuji and Su, Yi and Zhang, Tong and
                Ma, Shilin and Lin, Mu and Zou, Peilang and Tang, Yansong},
   journal   = {arXiv preprint arXiv:2612.37610},
-  year      = {2026}
+  year      = {2026},
+  url       = {https://arxiv.org/pdf/2612.37610}
 }
 ```
 

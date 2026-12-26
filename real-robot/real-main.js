@@ -34,16 +34,12 @@ function setupRobotGallery({cases, clock, roles, collections}) {
     [4.76,'u','Orange.',5.24],[6.36,'s',"Okay, I'll put the orange in the bowl.",8.15]
   ]};
   // Durations in seconds, task descriptions and visible outcomes of these clips.
+  // The alternate takes still use their original paired player.
   const pairs={
-    VS1:[36,25,'Leave the orange in place and put the cup on the tray.',false,'The cup stays off the tray.'],
-    VS2:[21,27,'Keep holding the orange and put it on the plate.',true,'The orange reaches the plate.'],
-    VS3:[50,38,'Put the orange in the bowl. Keep the bowl on the plate.',false,'The orange stays on the tray.'],
-    VS4:[35,39,'Return the orange, then put the cup on the tray.',false,'The cup stays off the tray.'],
-    VS5:[35,49,'Close the drawer, then put the cup on the tray.',false,'The drawer stays open.'],
-    VS6:[31,53,'Put the cup on the tray first, then the orange on the plate.',false,'Neither placement is completed.'],
     E1:[28,38,'Return the orange, then put the bowl on the plate.',false,'The bowl stays off the plate.'],
     E2:[24,18,'Keep holding the orange and put it in the bowl.',false,'Stalls over the bowl without releasing.']
   };
+  const switchOptions={rate:1,freeze:false};
   const drawings={
     play:'M7 4l13 8-13 8Z', pause:'M6 4h4v16H6zM14 4h4v16h-4z',
     restart:'M3 4v6h6M3.6 10a8.5 8.5 0 1 1 1.3 7',
@@ -106,6 +102,7 @@ function setupRobotGallery({cases, clock, roles, collections}) {
   }
   function load(id,index,paired) {
     dispose();
+    const comparison=robotSwitchTasks[id];
     const pair=pairs[id], {ev,dur,title:clipTitle}=clips[id], user=ev.filter(e=>e[1]==='u');
     const key=id.replace(/^VS/,'S');
     const jumpCue=user[({A9:2,A2:3,A8:2,A7:2})[id]??1]?.[0]??0;
@@ -123,6 +120,10 @@ function setupRobotGallery({cases, clock, roles, collections}) {
     mode.innerHTML=paired?icon('camera')+'SHINE demo':icon('pair')+'Compare';
     mode.title=paired?'Watch the full SHINE recording with audio':'Compare with Direct π0.5';
     mode.onclick=()=>load(id,index,!paired);
+    if(paired && comparison) {
+      dispose=mountRobotSwitch({task:comparison,stage,cinema,play,speed,icon,action,options:switchOptions});
+      return;
+    }
     speed.value=String(paired?pairRate:soloRate);
     function add(file,poster,name,markup) {
       const pane=document.createElement('div');
@@ -193,7 +194,7 @@ function setupRobotGallery({cases, clock, roles, collections}) {
       if(!['A8','clarify'].includes(id)) {
         const badges=document.createElement('div');
         badges.className='rr-solo-score';
-        badges.innerHTML=score('Target',true)+(pair || id==='A6' ? score('Instruction',true) : '');
+        badges.innerHTML=score('Target',true)+(pair || comparison || id==='A6' ? score('Instruction',true) : '');
         main.parentElement.append(badges);
       }
     }
@@ -202,7 +203,7 @@ function setupRobotGallery({cases, clock, roles, collections}) {
       caption.className='rr-contract';
       caption.innerHTML='<div><b>Original</b><span></span><b>Revised</b><strong></strong></div>';
       caption.querySelector('span').textContent=user[0][2];
-      caption.querySelector('strong').textContent=pair[2];
+      caption.querySelector('strong').textContent=comparison?.revised ?? pair[2];
       stage.append(caption);
     }
     const duration=paired?Math.max(pair[0],pair[1]):dur;

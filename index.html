@@ -9,8 +9,7 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
 <title>Speak, Plan, Switch · SHINE</title>
 <meta name="description" content="Explore Talk2Switch and SHINE through real robot demonstrations of spoken requests, mid-task revisions and visual question answering.">
 <link rel="icon" href="brand/shine-mark.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="videos/featured/multi-turn-natural.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="videos/intro/poster.jpg">
+<link rel="preload" as="image" href="videos/featured/multi-turn-natural.webp" fetchpriority="high">
 <link rel="stylesheet" href="base.css?v=3">
 <link rel="stylesheet" href="project.css">
 <link rel="stylesheet" href="act.css">
@@ -22,9 +21,9 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
 <link rel="stylesheet" href="results/results.css">
 <link rel="stylesheet" href="real-robot/real.css">
 <script defer src="results/results-main.js"></script>
-<link rel="stylesheet" href="brand/cover.css">
+<link rel="stylesheet" href="brand/cover.css?v=2">
 <link rel="stylesheet" href="brand/night.css">
-<link rel="stylesheet" href="videos/intro/chapter-cut/player.css">
+<link rel="stylesheet" href="videos/intro/chapter-cut/player.css?v=2">
 <script defer src="brand/cover.js"></script>
 <link rel="stylesheet" href="real-robot/evaluation.css?v=2">
 <style>
@@ -57,7 +56,7 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
 </div>
 <div class="byline">
   <div class="authors"><span>Geyi Fan<sup>1,*</sup></span><span>Yuji Wang<sup>1,*</sup></span><span>Yi Su<sup>1</sup></span><span>Tong Zhang<sup>1</sup></span><span>Shilin Ma<sup>1</sup></span><span>Mu Lin<sup>1</sup></span><span>Peilang Zou<sup>1</sup></span><span>Yansong Tang<sup>1,†</sup></span></div>
-  <div class="affil-bar"><span class="affil"><img class="thu-logo" src="brand/tsinghua.svg" width="22" height="22" alt="Tsinghua University"><sup>1</sup>Tsinghua University</span><span class="author-notes"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Corresponding author</span></span></div>
+  <div class="affil-bar"><span class="affil"><img class="thu-logo" src="brand/tsinghua.webp" width="22" height="22" alt="Tsinghua University"><sup>1</sup>Tsinghua University</span><span class="author-notes"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Corresponding author</span></span></div>
 </div>
 <div class="resources">
 <a class="primary" href="https://arxiv.org/pdf/2612.37610" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2zM14 2v6h5M9 12h6M9 16h5"/></svg>Paper</a>
@@ -68,7 +67,7 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
 </div>
 <div class="showreel" data-tilt>
   <div class="reel-frame">
-    <video id="teaser" playsinline muted loop preload="none" src="videos/featured/multi-turn-natural.mp4" poster="videos/featured/multi-turn-natural.jpg" aria-label="Multi-turn real robot demonstration"></video>
+    <video id="teaser" playsinline muted loop preload="none" src="videos/featured/multi-turn-natural.mp4" poster="videos/featured/multi-turn-natural.webp" aria-label="Multi-turn real robot demonstration"></video>
     <button class="reel-toggle" aria-label="Play preview"><span aria-hidden="true"></span></button>
     <button class="reel-sound" aria-label="Unmute preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="m16 9 6 6m0-6-6 6"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
   </div>
@@ -91,8 +90,8 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
   <div class="eyebrow"><span class="film-clock"><span>00:00</span> / 03:40</span><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
 </div>
 <div class="showcase" data-feedback="ring">
-  <div class="film" style="background:#161126 url(videos/intro/poster.jpg) center/cover no-repeat">
-    <video id="overview" controls playsinline preload="metadata" src="videos/intro/SHINE-project.mp4" poster="videos/intro/poster.jpg" aria-label="SHINE project video, Speak, Plan, Switch"></video>
+  <div class="film" style="background:#161126 url(videos/intro/poster.webp) center/cover no-repeat">
+    <video id="overview" controls playsinline preload="none" src="videos/intro/SHINE-project.mp4" poster="videos/intro/poster.webp" aria-label="SHINE project video, Speak, Plan, Switch"></video>
     <button class="cover" hidden aria-label="Play project video"><span class="play"></span></button>
   </div>
   <div class="film-wave">
@@ -123,7 +122,7 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
       <strong>LIBERO-Goal-Switch</strong>
       <span class="bench-question">Can the robot switch goals and still satisfy the new constraints?</span>
       <span class="bench-numbers"><span><b>1,540</b> episodes</span><span>6 revision categories</span></span>
-      <span class="bench-stack" aria-hidden="true"><img src="goal-switch/fig3/stage-3.png" alt=""><img src="goal-switch/fig3/stage-0.png" alt=""></span>
+      <span class="bench-stack" aria-hidden="true"><img loading="lazy" decoding="async" src="goal-switch/fig3/stage-3.webp" alt=""><img loading="lazy" decoding="async" src="goal-switch/fig3/stage-0.webp" alt=""></span>
     </a>
     <a class="bench-entry audio-entry" href="#audio-switch" data-feedback="sonic">
       <strong>Audio-Switch</strong>
@@ -143,7 +142,7 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
     <section class="pie-column" aria-labelledby="as-chart-title">
       <h4 id="as-chart-title">Audio characteristics</h4>
       <button class="part pie" data-title="Audio characteristics">
-        <img src="audio-switch/crops/characteristics.png" alt="280 task-driven cases across seven interaction types, with variations in speakers, noise, emotion and overlapping speech." width="1314" height="1314">
+        <img loading="lazy" decoding="async" src="audio-switch/crops/characteristics.webp" alt="280 task-driven cases across seven interaction types, with variations in speakers, noise, emotion and overlapping speech." width="1314" height="1314">
         <!-- Outer-ring paths, in the same pixel coordinates as the cropped chart. -->
         <svg viewBox="0 0 1314 1314" aria-hidden="true" focusable="false">
           <polygon data-case="execution" points="659.4,-3.0 691.1,-3.0 726.3,15.5 758.0,19.1 789.7,26.2 821.3,33.3 853.1,43.9 881.2,54.6 912.9,65.3 941.1,79.5 972.7,97.3 997.4,115.0 1025.6,132.8 1050.2,150.6 1074.8,171.9 1099.5,196.8 1124.2,221.6 965.7,363.8 951.6,346.0 934.0,331.8 919.9,317.6 902.4,303.4 884.8,292.7 867.2,282.1 846.1,271.4 828.4,260.7 807.3,253.6 786.2,246.5 765.0,239.4 743.9,235.9 722.8,228.7 701.7,228.7 680.5,225.2 659.4,225.2"/>
@@ -161,7 +160,7 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
         <h4>Dataset size</h4>
         <button class="part source" data-title="Dataset size" aria-label="Enlarge dataset size" title="Enlarge">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg>
-          <img src="audio-switch/crops/statistics.png" width="1030" height="310" alt="370 cases, 610 WAV files and 930 registered trials.">
+          <img loading="lazy" decoding="async" src="audio-switch/crops/statistics.webp" width="1030" height="310" alt="370 cases, 610 WAV files and 930 registered trials.">
         </button>
       </div>
       <div class="numbers">
@@ -205,7 +204,7 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
         <h4>Evaluation metrics</h4>
         <button class="part source" data-title="Evaluation metrics" aria-label="Enlarge evaluation metrics" title="Enlarge">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg>
-          <img class="metrics" src="audio-switch/crops/metrics.png" width="1048" height="310" alt="Interaction success rate, qualified QA and speech–action separation.">
+          <img loading="lazy" decoding="async" class="metrics" src="audio-switch/crops/metrics.webp" width="1048" height="310" alt="Interaction success rate, qualified QA and speech–action separation.">
         </button>
       </div>
       <div class="measure-list">
@@ -227,14 +226,14 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
   <section class="examples">
     <div class="as-heading"><h4>Interaction types</h4><span>Click any panel to enlarge</span></div>
     <div class="gallery">
-      <button class="part" data-case="execution" data-title="Spoken execution"><img src="audio-switch/crops/execution.png" width="1168" height="708" alt="Spoken execution. Put the bowl on the stove. Accept the task and execute."></button>
-      <button class="part" data-case="qa" data-title="Concurrent QA"><img src="audio-switch/crops/qa.png" width="1168" height="708" alt="Concurrent QA. What’s in the bowl? Answer the question while continuing the task."></button>
-      <button class="part" data-case="deferred" data-title="Deferred execution"><img src="audio-switch/crops/deferred.png" width="1168" height="708" alt="Deferred execution. When the bowl is down, turn on the stove. Finish the current task, then run the queued task once."></button>
-      <button class="part" data-case="non-command" data-title="Non-command handling"><img src="audio-switch/crops/non-command.png" width="1168" height="708" alt="Non-command handling. Don’t stop. Continue the same task without pausing."></button>
-      <button class="part" data-case="reference" data-title="Contextual reference"><img class="reference" src="audio-switch/crops/reference.png" width="1168" height="974" alt="Contextual reference. Put it on the stove instead. Resolve it to the bowl and update the destination."></button>
-      <button class="part" data-case="clarify" data-title="Clarify and confirm"><img src="audio-switch/crops/clarify.png" width="1168" height="974" alt="Clarify and confirm. Put something on top of the cabinet. Ask which object, then act on the clarified request."></button>
-      <button class="part" data-case="pause" data-title="Pause and resume"><img src="audio-switch/crops/pause.png" width="1168" height="974" alt="Pause and resume. Pause the robot, then resume the same task when asked."></button>
-      <button class="part" data-case="revision" data-title="Goal revision"><img src="audio-switch/crops/revision.png" width="1168" height="974" alt="Goal revision. Stop. Please put the bowl on the plate. Pause motion and switch the goal."></button>
+      <button class="part" data-case="execution" data-title="Spoken execution"><img loading="lazy" decoding="async" src="audio-switch/crops/execution.webp" width="1168" height="708" alt="Spoken execution. Put the bowl on the stove. Accept the task and execute."></button>
+      <button class="part" data-case="qa" data-title="Concurrent QA"><img loading="lazy" decoding="async" src="audio-switch/crops/qa.webp" width="1168" height="708" alt="Concurrent QA. What’s in the bowl? Answer the question while continuing the task."></button>
+      <button class="part" data-case="deferred" data-title="Deferred execution"><img loading="lazy" decoding="async" src="audio-switch/crops/deferred.webp" width="1168" height="708" alt="Deferred execution. When the bowl is down, turn on the stove. Finish the current task, then run the queued task once."></button>
+      <button class="part" data-case="non-command" data-title="Non-command handling"><img loading="lazy" decoding="async" src="audio-switch/crops/non-command.webp" width="1168" height="708" alt="Non-command handling. Don’t stop. Continue the same task without pausing."></button>
+      <button class="part" data-case="reference" data-title="Contextual reference"><img loading="lazy" decoding="async" class="reference" src="audio-switch/crops/reference.webp" width="1168" height="974" alt="Contextual reference. Put it on the stove instead. Resolve it to the bowl and update the destination."></button>
+      <button class="part" data-case="clarify" data-title="Clarify and confirm"><img loading="lazy" decoding="async" src="audio-switch/crops/clarify.webp" width="1168" height="974" alt="Clarify and confirm. Put something on top of the cabinet. Ask which object, then act on the clarified request."></button>
+      <button class="part" data-case="pause" data-title="Pause and resume"><img loading="lazy" decoding="async" src="audio-switch/crops/pause.webp" width="1168" height="974" alt="Pause and resume. Pause the robot, then resume the same task when asked."></button>
+      <button class="part" data-case="revision" data-title="Goal revision"><img loading="lazy" decoding="async" src="audio-switch/crops/revision.webp" width="1168" height="974" alt="Goal revision. Stop. Please put the bowl on the plate. Pause motion and switch the goal."></button>
     </div>
   </section>
   <dialog aria-label="Audio-Switch details">
@@ -256,15 +255,15 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
 <section class="band" id="method"><div class="w">
 <div class="sec"><span class="n">02</span><h2>Method</h2></div>
 <figure id="construction" class="paper-panel">
-  <button class="e-open" data-tilt data-no-fx aria-label="View the data construction figure at full size"><img src="rsi/assets/pipeline-view.svg" width="2496" height="745" alt="A revision case goes through a non-reset rollout and quality filtering. Execution evidence feeds back into the collector through RSI."></button>
+  <button class="e-open" data-tilt data-no-fx aria-label="View the data construction figure at full size"><img loading="lazy" decoding="async" src="rsi/assets/pipeline-view.webp" width="2496" height="745" alt="A revision case goes through a non-reset rollout and quality filtering. Execution evidence feeds back into the collector through RSI."></button>
 </figure>
 <div id="e-collection"><rsi-tour id="rsi"></rsi-tour></div>
 <div class="harness-heading"><span>Agent harness</span><h3>How SHINE handles a new instruction</h3></div>
 <p class="e-intro">When a request changes, SHINE keeps the physical scene intact. A versioned task manager, time-indexed scene memory and four agents guide the VLA through the revised task.</p>
 <figure id="harness" class="paper-panel">
-  <button class="e-open" data-tilt data-no-fx aria-label="View the complete SHINE Agent Harness figure at full size"><img src="replay/figure.png" width="3208" height="994" alt="SHINE Agent Harness. Speech and observations inform task management. Wording, planning, reference binding and VLA execution are followed by verification and recovery."></button>
+  <button class="e-open" data-tilt data-no-fx aria-label="View the complete SHINE Agent Harness figure at full size"><img loading="lazy" decoding="async" src="replay/figure.webp" width="3208" height="994" alt="SHINE Agent Harness. Speech and observations inform task management. Wording, planning, reference binding and VLA execution are followed by verification and recovery."></button>
 </figure>
-<dialog id="e-full"><div><strong>SHINE Agent Harness</strong><button aria-label="Close figure">×</button></div><div class="paper-sheet"><img src="replay/figure.png" alt="SHINE Agent Harness"></div></dialog>
+<dialog id="e-full"><div><strong>SHINE Agent Harness</strong><button aria-label="Close figure">×</button></div><div class="paper-sheet"><img alt="SHINE Agent Harness"></div></dialog>
 </div>
 <div id="rollout" class="w">
 <div class="replay-modes" role="group" aria-label="Execution replays">
@@ -282,7 +281,7 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
 <section class="theatre" id="stage">
 <div class="director"><div class="left">
 <div class="screen" id="screen">
-<video id="film" preload="metadata" playsinline muted poster="replay/poster.jpg" aria-label="Real-robot Object Restoration replay" src="replay/sony-sync.mp4"></video>
+<video id="film" preload="none" playsinline muted poster="replay/poster.webp" aria-label="Real-robot Object Restoration replay" src="replay/sony-sync.mp4"></video>
 <video id="tracks" data-aux muted playsinline hidden preload="none" src="replay/rgbd.mp4"></video><span id="viewnote" hidden></span><canvas id="large" width="640" height="360" hidden></canvas>
 <div id="markup"><svg id="arrowpath" viewBox="0 0 960 540"><path id="direction" fill="none" stroke="#ffe6a7" stroke-width="3.5" stroke-dasharray="9 9"/></svg>
 <div class="pin" id="pinOrange"><b></b></div><div class="pin cyan right" id="pinBowl"><b></b></div><div class="pin refpoint" id="target"><b></b></div></div>
@@ -436,7 +435,7 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
   </div>
 </footer>
 
-<script src="recordings-main.js"></script>
+<script defer src="recordings-main.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -478,25 +477,25 @@ $('#copyBtn').onclick=async()=>{
 };
 }
 </script>
-<script src="rsi/rsi-main.js"></script>
-<script src="replay/episode.js"></script>
-<script src="replay/path.js"></script>
-<script src="replay/real-extra-data.js"></script>
-<script src="replay/trace-main.js"></script>
-<script src="harness/trace.js"></script>
-<script src="replay/t3-data.js"></script>
-<script src="replay/simulation-main.js"></script>
-<script src="targets-main.js"></script>
-<script src="audio-levels-main.js"></script>
-<script src="waveform.js"></script>
-<script src="demo-tabs.js"></script>
-<script src="act-main.js"></script>
-<script src="goal-switch/tour-main.js"></script>
-<script src="audio-switch/audio.js"></script>
-<script src="real-robot/real-main.js"></script>
-<script src="videos/intro/chapter-cut/data.js"></script>
-<script src="videos/intro/chapter-cut/player.js"></script>
-<script src="demos.js"></script>
-<script src="brand/feedback.js"></script>
+<script defer src="rsi/rsi-main.js"></script>
+<script defer src="replay/episode.js"></script>
+<script defer src="replay/path.js"></script>
+<script defer src="replay/real-extra-data.js"></script>
+<script defer src="replay/trace-main.js?v=2"></script>
+<script defer src="harness/trace.js"></script>
+<script defer src="replay/t3-data.js"></script>
+<script defer src="replay/simulation-main.js?v=2"></script>
+<script defer src="targets-main.js"></script>
+<script defer src="audio-levels-main.js"></script>
+<script defer src="waveform.js"></script>
+<script defer src="demo-tabs.js"></script>
+<script defer src="act-main.js?v=2"></script>
+<script defer src="goal-switch/tour-main.js?v=2"></script>
+<script defer src="audio-switch/audio.js"></script>
+<script defer src="real-robot/real-main.js"></script>
+<script defer src="videos/intro/chapter-cut/data.js"></script>
+<script defer src="videos/intro/chapter-cut/player.js"></script>
+<script defer src="demos.js"></script>
+<script defer src="brand/feedback.js"></script>
 </body>
 </html>

@@ -34,7 +34,7 @@ body>nav .logo{margin-right:auto}
 #top .resources .unavailable{background:var(--card);color:var(--mute);font-weight:540}
 .scroll-hint{position:absolute;bottom:20px;left:calc(50% - 17px);background:transparent}
 .showreel{background:var(--card);border:1px solid var(--line);border-radius:23px;padding:10px;box-shadow:0 25px 64px -25px #2b185737,0 4px 16px #2711450a;transition:transform .2s ease-out;container-type:inline-size}
-.reel-frame{aspect-ratio:16/9;overflow:hidden;border-radius:15px;position:relative;background:#161126 url(../videos/featured/multi-turn-natural.jpg) center/cover no-repeat}
+.reel-frame{aspect-ratio:16/9;overflow:hidden;border-radius:15px;position:relative;background:#161126 url(../videos/featured/multi-turn-natural.webp) center/cover no-repeat}
 .reel-frame video{display:block;position:absolute;inset:0;opacity:0;transition:opacity .24s ease}
 .reel-frame.ready video{opacity:1}
 .reel-toggle,.reel-sound{position:absolute}

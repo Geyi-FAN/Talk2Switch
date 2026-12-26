@@ -153,7 +153,7 @@ function drawRollout(t){
    priorIn=inKey;
    $('callno').textContent=a.block?'#'+pad(a.block)+' / 38':planningInit?'Planning':'Ready';
    const subMsg=a.block?spec.text:planningInit?'Task accepted · grounding orange grasp…':'Waiting for spoken command.';
-   $('inputline').innerHTML='<div class="vlaRow">'+['main','wrist'].map(x=>'<div class="thumb"><img alt="'+x+'" src="replay/policy/'+String(a.id).padStart(5,'0')+'_'+x+'.jpg"><b>'+x.toUpperCase()+'</b></div>').join('')+'<code class="'+(a.block?'':'idle')+'">'+subMsg+'</code></div><div id="vf"></div>';
+   $('inputline').innerHTML='<div class="vlaRow">'+['main','wrist'].map(x=>'<div class="thumb"><img loading="lazy" decoding="async" alt="'+x+'" src="replay/policy/'+String(a.id).padStart(5,'0')+'_'+x+'.jpg"><b>'+x.toUpperCase()+'</b></div>').join('')+'<code class="'+(a.block?'':'idle')+'">'+subMsg+'</code></div><div id="vf"></div>';
   }
   $('vf').innerHTML=a.block?'<span class="pill">'+spec.ref+'</span><span>π0.5'+(t>=a.ready?' · '+Math.round(a.rtt)+' ms':'')+'</span>':planningInit?'<span class="pill">Point Grounding</span><span>Main + wrist · 224 × 224</span>':'<span>Main + wrist · 224 × 224</span>';
   $('memtabs').innerHTML=['Start','Switch','Current'].map((lbl,j)=>`<button data-mem="${j}" class="${memIdx===j?'on':''} ${returning&&j===0?'ref':''}" ${j===1&&!rev?'disabled':''}><b>${['t₀','t_rev','t'][j]}</b> ${lbl}</button>`).join('');
@@ -173,10 +173,10 @@ function drawRollout(t){
  }
  drawRealMemCrops(t);
 }
-const memSnapImgs=['replay/policy/00004_main.jpg','replay/policy/00020_main.jpg'].map(src=>{
- const img=new Image();img.onload=()=>drawRealMemCrops(time());img.src=src;return img;
-});
+const memSnapSrcs=['replay/policy/00004_main.jpg','replay/policy/00020_main.jpg'];
+const memSnapImgs=memSnapSrcs.map(()=>{const img=new Image();img.onload=()=>drawRealMemCrops(time());return img;});
 function drawRealMemCrops(t){
+ if(host.hidden)return;
  const cvs=all('#sceneline canvas');
  if(!cvs.length)return;
  if(memIdx===2&&v.readyState>=2&&!v.seeking){
@@ -186,7 +186,8 @@ function drawRealMemCrops(t){
    el.getContext('2d').drawImage(v,x*2-154,y*2-112,308,224,0,0,88,64);
   });
  }else{
-  const img=memSnapImgs[memIdx===1?1:0];
+  const k=memIdx===1?1:0,img=memSnapImgs[k];
+  if(!img.src){img.src=memSnapSrcs[k];return}
   if(!img.naturalWidth)return;
   const frame=memIdx===1?mems[at(mems,revision)]:mems[0];
   const fallbackPts=[[159,103],[143,123],[140,179]];
@@ -415,7 +416,7 @@ const rPrettySub=s=>esc(s)
 // A camera request and a gripper command need not coincide with contact.
 const samplesByTick=new Map(D.ticks.map(row=>[row[1],row]));
 function renderEvidence(c,pending=false){
- let html=`<div class="evidence">${c.frames.map(f=>{const sample=samplesByTick.get(f.tick);return `<div><div class="ev-pair"><img src="replay/policy/${String(f.id).padStart(5,'0')}_main.jpg" alt="${f.label} main"><img src="replay/policy/${String(f.id).padStart(5,'0')}_wrist.jpg" alt="${f.label} wrist"></div><b>${f.label}</b><span>${sample[6].toFixed(1)} mm</span><small>Z ${sample[4].toFixed(3)} m · ${f.note}</small></div>`}).join('')}</div>`;
+ let html=`<div class="evidence">${c.frames.map(f=>{const sample=samplesByTick.get(f.tick);return `<div><div class="ev-pair"><img loading="lazy" decoding="async" src="replay/policy/${String(f.id).padStart(5,'0')}_main.jpg" alt="${f.label} main"><img loading="lazy" decoding="async" src="replay/policy/${String(f.id).padStart(5,'0')}_wrist.jpg" alt="${f.label} wrist"></div><b>${f.label}</b><span>${sample[6].toFixed(1)} mm</span><small>Z ${sample[4].toFixed(3)} m · ${f.note}</small></div>`}).join('')}</div>`;
  if(c.showInvalidation)html+=invalidationHTML();
  if(c.showLatency)html+=latencyHTML();
  if(c.role==='wording')html+=kv('Spoken request',c.request)+kv('Normalized task',c.normalized);
@@ -640,6 +641,6 @@ figure.onclick=e=>{if(e.target===figure)figure.close()};
 stageSetup();setView(0);state();
 const atTime=Number(new URLSearchParams(location.search).get('at'));
 if(atTime>0)seek(atTime);
-host.addEventListener('demo-show',()=>{priorEvent=-1;priorCard='';render()});
+host.addEventListener('demo-show',()=>{if(v.preload==='none')v.preload='metadata';priorEvent=-1;priorCard='';render()});
 root.querySelectorAll('link').forEach(el=>{el.onload=()=>{priorEvent=-1;render()}});
 })();

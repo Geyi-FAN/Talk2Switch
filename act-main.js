@@ -222,7 +222,7 @@ function createFeaturedGallery(root,{compare=false,navStyle="labels"}={}) {
               <button class="focus-coord"></button>
             </div>
           </div>
-          <div class="act-pair" hidden><button aria-label="Go to the initial scene"><img alt="Initial scene"><span>Before</span></button><i>${icon('arrow')}</i><button aria-label="Go to the final scene"><img alt="Final scene"><span>After</span></button></div>
+          <div class="act-pair" hidden><button aria-label="Go to the initial scene"><img loading="lazy" decoding="async" alt="Initial scene"><span>Before</span></button><i>${icon('arrow')}</i><button aria-label="Go to the final scene"><img loading="lazy" decoding="async" alt="Final scene"><span>After</span></button></div>
           <div class="act-aux" hidden><video data-aux muted playsinline preload="auto" aria-label="Scene camera"></video><video data-aux muted playsinline preload="auto" aria-label="Wrist camera"></video><span>Scene</span><span>Wrist</span></div>
         </div>
       </aside>
@@ -482,7 +482,7 @@ function createFeaturedGallery(root,{compare=false,navStyle="labels"}={}) {
     const [x,y,frame]=mainTargets[task.id][index];
     const name=sonyTargets[task.id][index][3];
     const width=224,height=224,hasPoint=[x,y].every(v=>Number.isInteger(v)&&v>=0&&v<224);
-    const html='<img width="'+width+'" height="'+height+'" alt="'+name+' · Main camera · 224 × 224 · '+frame.toFixed(2)+' s" src="videos/policy/'+task.id+'-'+index+'.jpg">'+
+    const html='<img loading="lazy" decoding="async" width="'+width+'" height="'+height+'" alt="'+name+' · Main camera · 224 × 224 · '+frame.toFixed(2)+' s" src="videos/policy/'+task.id+'-'+index+'.jpg">'+
       (hasPoint?'<i class="reticle" data-pos="('+x+', '+y+') px" style="left:'+100*(x+.5)/width+'%;top:'+100*(y+.5)/height+'%"></i>':'');
     $('.focus-frame').innerHTML=html+icon('expand');
     $('.focus-top span').textContent=(state?state+' ':'')+(n+1)+' / '+task.points.length+' · '+clock(at);

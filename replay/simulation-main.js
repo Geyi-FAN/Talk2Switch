@@ -105,8 +105,14 @@ $('stream').innerHTML=log.map(([t,r,line,type])=>`<button class="msg" data-time=
 $('calls').innerHTML=calls.map((c,i)=>`<button data-call="${i}" style="--role:${colors[['wording','planning','recovery','verifier'].indexOf(c.role)]}"><i>${pad(i+1)}</i><span>${roles[c.role]}</span><small>${fmt(c.end)}</small></button>`).join('');
 let view=0, panel=0, memIdx=2, captions=true, marks=true, raf, lastRow=-1, lastDetail='', lastPhase=-1, lastReq=-2, lastStep=-1, pendingSeek=null;
 const sheets=new Map(), depth=new Image(), requests=new Image(), memSwitchImg=new Image();
+let rolloutReady=false;
 memSwitchImg.onload=()=>drawMemCrops(media.currentTime,Math.max(0,lastStep));
-memSwitchImg.src='harness/sim/c2-0.jpg';
+function warmRollout(){
+ if(rolloutReady)return;
+ rolloutReady=true;
+ if(!memSwitchImg.src)memSwitchImg.src='harness/sim/c2-0.webp';
+ if(!host.hidden){loadFilm();paint();drawMemCrops(pendingSeek!==null?pendingSeek:media.currentTime,Math.max(0,lastStep))}
+}
 const memBoxes={
  drawer:[0.515,0.455,0.315,0.230],
  bottleTable:[0.429,0.343,0.259,0.189],
@@ -115,6 +121,7 @@ const memBoxes={
 };
 function lerpBox(a,b,u){return a.map((v,k)=>v+(b[k]-v)*u)}
 function drawMemCrops(t,step){
+ if(!rolloutReady)return;
  const cvs=all('#memory canvas');
  if(!cvs.length)return;
  let src,ox=0,oy=0,size=0,boxes;
@@ -174,7 +181,7 @@ function sheet(n){
  if(!sheets.has(key)){
    const img=new Image();sheets.set(key,img);
    img.onload=()=>{paint();drawMemCrops(media.currentTime,Math.max(0,lastStep))};
-   img.src='harness/sim/'+key+'.jpg';
+   img.src='harness/sim/'+key+'.webp';
    if(sheets.size>5)sheets.delete(sheets.keys().next().value);
  }
  return sheets.get(key);
@@ -188,13 +195,13 @@ function draw(canvas,step,cam){
  canvas.getContext('2d').drawImage(im,x,y,w,256,0,0,w,256);
 }
 function paint(){
- if(host.hidden)return;
+ if(host.hidden||!rolloutReady)return;
  // The browser decodes the full-size pair directly. Keep the canvas for depth and legacy playback.
  pair.hidden=!fallback&&view!==3;
  media.hidden=!pair.hidden;
  if(!pair.hidden)draw(pair,Math.max(0,lastStep),view);
  const p=chunks[lastReq];
- if(p&&!requests.src)requests.src='replay/t3-requests.jpg';
+ if(p&&!requests.src)requests.src='replay/t3-requests.webp';
  if(p&&requests.naturalWidth){
   small.getContext('2d').drawImage(requests,(lastReq%6)*512,Math.floor(lastReq/6)*256,512,256,0,0,512,256);
  }else draw(small,p?p.physics:Math.max(0,lastStep),0);
@@ -296,10 +303,10 @@ const prettyOp=s=>opNames[s]||s.replaceAll('_',' ').replace(/^\w/,c=>c.toUpperCa
 const prettyHeld=s=>!s||s==='none'?'Nothing':s.replaceAll('_',' ').replace(/^\w/,c=>c.toUpperCase());
 const prettySubgoal=s=>esc(s).replace(/\{[^}]*K1\}/g,'<span class="coord-chip">Grasp point ⟨98, 125⟩</span>').replace(/\{[^}]*K3\}/g,'<span class="coord-chip">Placement point ⟨95, 182⟩</span>').replace(/\{[^}]+\}/g,'<span class="coord-chip">Target point</span>');
 const callSnapshots={
- 0:[{img:'harness/sim/c2-0.jpg',label:'Switch · Frame 115',width:'80.0 mm',note:'Drawer partially open'}],
- 1:[{img:'harness/sim/c2-0.jpg',label:'Main + Wrist · Frame 115',width:'80.0 mm',note:'Plan drawer rollback first'}],
- 7:[{img:'harness/sim/c6-4.jpg',label:'Post-close · Frame 199',width:'79.9 mm',note:'Bottle ⟨98, 125⟩'}],
- 8:[{img:'harness/sim/c8-0.jpg',label:'Post-grasp · Frame 331',width:'15.0 mm',note:'Cabinet ⟨95, 182⟩'}]
+ 0:[{img:'harness/sim/c2-0.webp',label:'Switch · Frame 115',width:'80.0 mm',note:'Drawer partially open'}],
+ 1:[{img:'harness/sim/c2-0.webp',label:'Main + Wrist · Frame 115',width:'80.0 mm',note:'Plan drawer rollback first'}],
+ 7:[{img:'harness/sim/c6-4.webp',label:'Post-close · Frame 199',width:'79.9 mm',note:'Bottle ⟨98, 125⟩'}],
+ 8:[{img:'harness/sim/c8-0.webp',label:'Post-grasp · Frame 331',width:'15.0 mm',note:'Cabinet ⟨95, 182⟩'}]
 };
 const guardLabels={
  insufficient_sustained_depth:'Insufficient sustained depth (1 / 4 frames)',
@@ -321,10 +328,10 @@ function evidence(c,i,pending){
    const depth=c.guard?.depth_estimates?.find(d=>d.frame===f.frame),ray=(c.guard?.auxiliary_ray_estimates??c.guard?.estimates)?.find(d=>d.frame===f.frame);
    const gap=depth||ray;
    const geometry=!pending&&gap?`<small>${depth?'Depth':'Ray'} gap · ${(1000*gap.gap_m).toFixed(2)} mm</small>`:'';
-   return `<div><img src="harness/sim/c${i}-${j}.jpg" alt="Main and wrist at frame ${f.frame}"><b>${verification&&!j?'Start · ':''}Frame ${f.frame}</b><span>${(state.width*1000).toFixed(1)} mm</span><small>${verification?(handle?'Depth valid':'No depth'):'RGB + state'}</small>${geometry}</div>`
+   return `<div><img loading="lazy" decoding="async" src="harness/sim/c${i}-${j}.webp" alt="Main and wrist at frame ${f.frame}"><b>${verification&&!j?'Start · ':''}Frame ${f.frame}</b><span>${(state.width*1000).toFixed(1)} mm</span><small>${verification?(handle?'Depth valid':'No depth'):'RGB + state'}</small>${geometry}</div>`
   }).join('')}</div>`;
  }else if(callSnapshots[i]){
-  body=`<div class="evidence">${callSnapshots[i].map(s=>`<div><img src="${s.img}" alt="${esc(s.label)}"><b>${esc(s.label)}</b><span>${esc(s.width)}</span><small>${esc(s.note)}</small></div>`).join('')}</div>`;
+  body=`<div class="evidence">${callSnapshots[i].map(s=>`<div><img loading="lazy" decoding="async" src="${s.img}" alt="${esc(s.label)}"><b>${esc(s.label)}</b><span>${esc(s.width)}</span><small>${esc(s.note)}</small></div>`).join('')}</div>`;
  }
  if(c.role==='wording')body+=kv('Spoken request',input.original_user_message);
  if(c.role==='planning')body+=kvHTML('Observed state',`<span class="badge info">Holding: ${esc(prettyHeld(input.physical_state.held_object))}</span> <span class="badge ok">${input.completed_events.length} stage${input.completed_events.length===1?'':'s'} completed</span>`);
@@ -426,6 +433,7 @@ function state(){
  all('[data-rate]').forEach(b=>b.classList.toggle('on',+b.dataset.rate===media.playbackRate));
 }
 function seek(t,pause=false){
+ warmRollout();
  const target=Math.max(0,Math.min(end,t));
  if(pause)media.pause();
  loadFilm();
@@ -434,6 +442,7 @@ function seek(t,pause=false){
  render();state();
 }
 function play(){
+ warmRollout();
  loadFilm();
  if(media.ended||media.currentTime>=end)seek(0);
  media.play().catch(state);
@@ -490,9 +499,9 @@ function show(mode,scroll){
  host.hidden=mode==='trace';real.hidden=mode==='simulation';
  if(host.hidden)media.pause();
  if(real.hidden)realRoot.getElementById('film').pause();
- if(!host.hidden){loadFilm();lastRow=-1;render();paint();state()}
+ if(!host.hidden){if(rolloutReady){loadFilm();paint()}lastRow=-1;render();state()}
  if(!real.hidden){real.dispatchEvent(new Event('demo-show'))}
- if(scroll)document.querySelector('#rollout').scrollIntoView({block:'start',behavior:'instant'});
+ if(scroll){warmRollout();document.querySelector('#rollout').scrollIntoView({block:'start',behavior:'instant'})}
 }
 modes.forEach(b=>b.onclick=()=>{
  const mode=b.dataset.demo;
@@ -507,6 +516,11 @@ function fromURL(initial=false){
 }
 addEventListener('hashchange',()=>fromURL(false));
 camera(0);state();fromURL(true);
+const rolloutEl=document.querySelector('#rollout');
+if('IntersectionObserver' in window&&rolloutEl){
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){warmRollout();io.disconnect()}},{rootMargin:'450px 0px'});
+ io.observe(rolloutEl);
+}else warmRollout();
 $('time').onpointermove=e=>{
  const r=e.currentTarget.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
  $('hover').hidden=false;$('hover').style.left=Math.max(7,Math.min(93,x*100))+'%';$('hover').textContent=stamp(x*end);

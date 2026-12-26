@@ -2,7 +2,7 @@
   const host = document.querySelector('[data-libero-tour]');
   if (!host) return;
   const base = new URL('fig3/',document.currentScript.src);
-  const src = name => new URL(name+'.png',base).href;
+  const src = name => new URL(name+'.webp',base).href;
   const $ = s => host.querySelector(s);
   const all = s => [...host.querySelectorAll(s)];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -65,7 +65,7 @@
     return `<section class="gs-shared"><div class="split"><h4>Same state, different instructions</h4><p class="source"><b>Original</b> Put the bowl in the top drawer.</p></div>
       <div class="cross">
         ${routes.map(([letter,title,text,color,tint,light])=>`<button type="button" class="branch" aria-pressed="false" data-id="${letter}" style="--ink:${color};--tint:${tint};--light:${light}"><strong><i>${letter}</i>${title}</strong><span>${text}</span></button>`).join('')}
-        <div class="scene"><img src="${src('scene')}" alt="The gripper holds the bowl beside the open top drawer." width="553" height="702">
+        <div class="scene"><img loading="lazy" decoding="async" src="${src('scene')}" alt="The gripper holds the bowl beside the open top drawer." width="553" height="702">
           <svg class="diagram" viewBox="0 0 553 702" aria-hidden="true">${routes.map(pathGroup).join('')}
             <circle cx="195" cy="404" r="10" fill="#00a264" stroke="white" stroke-width="2.5"/><circle cx="55" cy="414" r="10" fill="#e53146" stroke="white" stroke-width="2.5"/>
           </svg>
@@ -75,7 +75,7 @@
       </div></section>`;
   }
   function media(file,alt){
-    return `<span class="media"><img src="${src(file)}" alt="${alt}"><span class="expand">${icon('expand')}</span></span>`;
+    return `<span class="media"><img loading="lazy" decoding="async" src="${src(file)}" alt="${alt}"><span class="expand">${icon('expand')}</span></span>`;
   }
   function gallery(){
     return `<section><div class="split"><h4>Six revision categories</h4></div><div class="gallery">

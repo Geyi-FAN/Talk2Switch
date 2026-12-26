@@ -307,7 +307,7 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
     else {
       const loading=s.pending!=null;
       s.pending=t;
-      if(!loading){s.video.preload='auto';s.video.load()}
+      if(!loading){s.el.setAttribute('aria-busy','true');s.video.preload='auto'}
     }
     draw(s,t);
     refresh();
@@ -345,6 +345,7 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
     el.innerHTML=`
       <div class="rr-picture">
         <video muted playsinline preload="none" aria-label="${name} · ${task.title}"></video>
+        <div class="rr-buffer">Loading…</div>
         <div class="rr-start" aria-hidden="true">${icon('play')}</div>
         <div class="rr-model">${i?'<img src="brand/shine-mark.svg" alt="">':''}${name}<span hidden></span></div>
         <div class="rr-flash">${icon('change')} Instruction changed</div>
@@ -379,15 +380,27 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
       v.currentTime=s.pending;
       s.pending=null;
     };
+    function buffering(){
+      if(!active)return;
+      const busy=s.pending!=null || v.seeking || (!v.paused && v.readyState<3);
+      el.setAttribute('aria-busy',String(busy));
+    }
+    v.onwaiting=v.onseeking=v.onplaying=v.oncanplay=buffering;
     v.onplay=()=>{
+      buffering();
       if(!active)return;
       refresh();
       if(frame==null)frame=requestAnimationFrame(tick);
     };
     v.onpause=v.onseeked=v.onended=()=>{
-      if(active){paint(s);refresh()}
+      if(active){buffering();paint(s);refresh()}
     };
-    v.onerror=()=>{if(active)s.cap.textContent='Video unavailable'};
+    v.onerror=()=>{
+      if(!active)return;
+      el.removeAttribute('aria-busy');
+      el.classList.remove('rr-ready');
+      s.cap.textContent='Video unavailable';
+    };
     s.button.onclick=get('.rr-picture').onclick=()=>v.paused?start(s):v.pause();
     s.seek.oninput=()=>jump(s,+s.seek.value);
     const cue=get('.rr-cue');

@@ -166,8 +166,6 @@
   .rr-checks>div {flex-direction:column;align-items:flex-start;gap:2px}
   .rr-checks b {min-height:20px;font-size:11px}
   .rr-local {justify-content:center}
-  #real-robot .rr-independent .rr-controls .rr-mode {display:inline-flex;font-size:12px;gap:5px}
-  #real-robot .rr-independent .rr-controls .rr-mode svg {display:inline-block}
   #real-robot .rr-freeze {order:9;margin:0}
   #real-robot .rr-independent .rr-controls .rr-restart {display:flex}
   .rr-independent .rr-take {order:8;max-width:45%;margin-left:0!important}
@@ -212,7 +210,6 @@
   .rr-buffer {width:max-content;max-width:94%}
 }
 @container(max-width:470px){
-  #real-robot .rr-independent .rr-controls .rr-mode {order:7;padding-inline:2px}
   .rr-independent .rr-controls:before {content:"";order:5;flex-basis:100%;height:0}
   .rr-independent .rr-controls .rr-restart {margin-left:auto}
   .rr-independent .rr-controls .rr-speed {order:6;margin-left:0}
@@ -224,7 +221,6 @@
 @container(max-width:345px){
   #real-robot .rr-independent .rr-controls .rr-together {font-size:11px;padding-inline:6px}
   #real-robot .rr-independent .rr-together svg {display:none}
-  #real-robot .rr-independent .rr-controls .rr-mode svg {display:inline-block}
   #real-robot .rr-independent .rr-controls .rr-take {max-width:84px}
   .rr-independent .rr-controls {gap:2px;padding-inline:5px}
 }

@@ -19,15 +19,15 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
 <link rel="stylesheet" href="brand/brand.css">
 <link rel="stylesheet" href="replay/method.css">
 <link rel="stylesheet" href="results/results.css">
-<link rel="stylesheet" href="real-robot/real.css">
+<link rel="stylesheet" href="real-robot/real.css?v=2">
 <script defer src="real-robot/switch-player.js?v=4"></script>
 <script defer src="results/results-main.js"></script>
 <link rel="stylesheet" href="brand/cover.css?v=2">
 <link rel="stylesheet" href="brand/night.css">
 <link rel="stylesheet" href="videos/intro/chapter-cut/player.css?v=2">
 <script defer src="brand/cover.js"></script>
-<link rel="stylesheet" href="real-robot/evaluation.css?v=2">
-<link rel="stylesheet" href="real-robot/switch.css?v=3">
+<link rel="stylesheet" href="real-robot/evaluation.css?v=3">
+<link rel="stylesheet" href="real-robot/switch.css?v=4">
 <style>
 #method {--pipeline-cut:none}
 [data-mode=dark] #method :is(#trace,#simulation) {--ok:#72edcf}
@@ -379,7 +379,6 @@ try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement
       </select>
       <button class="rr-shortcut" hidden></button>
       <select class="rr-take" aria-label="Recording" title="Select recording" hidden></select>
-      <button class="rr-mode"></button>
       <button class="rr-expand" aria-label="Full screen" title="Full screen"></button>
     </div>
   </div>
@@ -495,7 +494,7 @@ $('#copyBtn').onclick=async()=>{
 <script defer src="act-main.js?v=2"></script>
 <script defer src="goal-switch/tour-main.js?v=2"></script>
 <script defer src="audio-switch/audio.js"></script>
-<script defer src="real-robot/real-main.js?v=3"></script>
+<script defer src="real-robot/real-main.js?v=4"></script>
 <script defer src="videos/intro/chapter-cut/data.js"></script>
 <script defer src="videos/intro/chapter-cut/player.js"></script>
 <script defer src="demos.js"></script>

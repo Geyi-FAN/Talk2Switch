@@ -6,7 +6,7 @@
 #real-robot button {border:0;padding:0;background:transparent}
 #real-robot svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;flex:none}
 #real-robot [hidden] {display:none!important}
-.rr-top,.rr-groups,.rr-cases,.rr-controls,.rr-label,.rr-label b,.rr-verdict,.rr-contract strong,.rr-mode,.rr-comparison header,.rr-toggle,.rr-summary,.rr-speech {display:flex;align-items:center}
+.rr-top,.rr-groups,.rr-cases,.rr-controls,.rr-label,.rr-label b,.rr-verdict,.rr-contract strong,.rr-comparison header,.rr-toggle,.rr-summary,.rr-speech {display:flex;align-items:center}
 .rr-top {justify-content:space-between;gap:15px}
 .rr-top .sec h2,.rr-top .sec .n {margin:0}
 .rr-groups {gap:23px;align-self:stretch}
@@ -76,7 +76,7 @@
 .rr-verdict.no i {background:#ff9898;color:#72182c}
 .rr-verdict.unknown i {background:#ffdc99;color:#6e4303}
 #real-robot .rr-verdict i svg {stroke-width:3;width:15px;height:15px}
-.rr-contract,.rr-subtitle {position:absolute;bottom:0;left:0;right:0;pointer-events:none;padding:46px 24px 14px;background:linear-gradient(transparent,#0b101b9e 54%,#0a0b16c9)}
+.rr-contract {position:absolute;bottom:0;left:0;right:0;pointer-events:none;padding:46px 24px 14px;background:linear-gradient(transparent,#0b101b9e 54%,#0a0b16c9)}
 .rr-contract span {font-size:14px;font-weight:500;color:#efeff9}
 .rr-contract strong {gap:8px;font-size:clamp(18px,2cqw,25px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:4px}
 .rr-contract svg {color:#74f2d4}
@@ -104,10 +104,7 @@
 .rr-controls input::-moz-range-track {height:5px;background:var(--line)}
 .rr-controls input::-moz-range-progress {height:5px;background:var(--violet)}
 .rr-speed {color:var(--ink);font-weight:600;background:transparent;border:0;font-size:14px;min-height:36px}
-#real-robot .rr-controls .rr-mode {gap:6px;font-size:14px;color:var(--violet);font-weight:620;padding:3px 9px;white-space:nowrap}
 .rr-solo .rr-pane {aspect-ratio:16/9;width:100%}
-.rr-subtitle {padding:45px 26px 19px;line-height:1.3;font-size:clamp(17px,2.25cqw,26px);font-weight:540}
-.rr-subtitle b {display:block;color:#77f5d3;font-size:16px;margin-bottom:5px}
 .rr-cinema:is(:fullscreen,.rr-wide) {position:fixed;inset:0;z-index:100;background:#101017;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:1vw;--ink:white;--line:#43434b;--mute:#e5e0fc;--violet:#c9afff}
 .rr-cinema:is(:fullscreen,.rr-wide) #rr-stage {flex-shrink:1;min-height:0;align-self:center;width:min(100%,calc((100dvh - 93px) * 1.77778));background:transparent}
 .rr-cinema:is(:fullscreen,.rr-wide) #rr-stage.rr-split {width:min(100%,calc((100dvh - 93px) * 2.66667))}
@@ -171,11 +168,8 @@
   .rr-controls {gap:1px;flex-wrap:wrap;padding-top:5px}
   .rr-controls input {order:-1;flex:1 1 100%;margin:0;height:22px}
   .rr-controls time {font-size:12px;margin-right:auto}
-  #real-robot .rr-controls .rr-mode,.rr-speed {font-size:12px;padding:0 4px}
-  #real-robot .rr-mode svg {display:none}
+  .rr-speed {font-size:12px;padding:0 4px}
   .rr-solo-score {top:48px;left:10px}
-  .rr-subtitle {font-size:15px;padding:34px 12px 10px}
-  .rr-subtitle b {font-size:12px;margin-bottom:1px}
   .rr-solo .rr-pane {aspect-ratio:1.46}
   #rr-stage.rr-solo video {object-position:75% 50%}
   #real-robot .rr-script button {grid-template-columns:46px 63px 1fr;padding:7px 2px}
@@ -185,7 +179,6 @@
   #real-robot .rr-controls .rr-restart {display:none}
   .rr-controls {gap:2px}
   .rr-speed {width:45px}
-  #real-robot .rr-controls .rr-mode {font-size:11.5px;padding:0 2px}
   .rr-label b {font-size:14px}
   .rr-verdict {font-size:11px;padding:4px 5px}
   #real-robot .rr-controls button {min-width:27px}
@@ -195,8 +188,6 @@
   .rr-controls {gap:1px}
   #real-robot .rr-controls .rr-shortcut {font-size:11px;padding:0 1px}
   .rr-controls .rr-take {max-width:88px}
-  #real-robot .rr-controls:has(.rr-mode:not([hidden])) .rr-mode {font-size:0;padding:0;gap:0}
-  #real-robot .rr-controls .rr-mode svg {display:inline-block}
 }
 .rr-results {margin-top:44px}
 .rr-results h3 {font-size:28px;margin-bottom:8px}

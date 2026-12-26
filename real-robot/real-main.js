@@ -1,6 +1,6 @@
 // The switch comparisons use independently recorded camera excerpts.
 // The single-camera cuts use the corresponding SHINE session audio.
-function setupRobotGallery({cases, clock, roles, collections}) {
+function setupRobotGallery({cases, clock, collections}) {
   const root=document.querySelector('#real-robot');
   const find=s=>root.querySelector(s);
   const ids=['VS1','VS2','VS3','VS4','VS5','VS6'];
@@ -21,12 +21,11 @@ function setupRobotGallery({cases, clock, roles, collections}) {
      clarify:[['clarify','Clarify the object'],['A5','Plate confirmation']]}
   ];
 
-  // Reuse the timed speech and action cues from the same takes in Featured demos.
+  // Reuse the timed speech cues from the same takes in Featured demos.
   const clips={};
   for(const item of [...collections[1], ...collections[2]]) {
     const speech=item.cues.map(([t,speaker,text,end])=>[t,speaker==='You'?'u':'s',text,end]);
-    const goals=item.points.map(([t,label])=>[t,'g',label]);
-    clips[item.id]={ev:[...speech,...goals].sort((a,b)=>a[0]-b[0]),
+    clips[item.id]={ev:speech.sort((a,b)=>a[0]-b[0]),
       dur:item.duration,title:item.title,voice:item.voice,placed:item.placed};
   }
   clips.clarify={dur:14.2,title:'Clarify the object',voice:'real-robot/clean/clarify',ev:[
@@ -50,8 +49,7 @@ function setupRobotGallery({cases, clock, roles, collections}) {
     target:'M20.5 10a9 9 0 1 1-7-7M16.5 11a5 5 0 1 1-5-4M12 12l9-9m-4 0v4h4',
     instruction:'M8 5H5v16h14V5h-3M8 3h8v4H8zM8.5 14l2.4 2.5 5-5.5',
     yes:'M5 12l5 5 9-10', no:'M6 6l12 12M6 18 18 6', unknown:'M8 9a4 4 0 1 1 6 3.5Q12 13 12 15m0 3v.1',
-    change:'M3 5v7a3 3 0 0 0 3 3h14m-5-5 5 5-5 5',
-    pair:'M3 5h18v14H3zM12 5v14', camera:'M3 6h12v12H3zM15 10l6-3v10l-6-3'
+    change:'M3 5v7a3 3 0 0 0 3 3h14m-5-5 5 5-5 5'
   };
   function icon(key) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true" class="rr-'+key+'-icon"><path d="'+drawings[key]+'"/></svg>';
@@ -62,7 +60,7 @@ function setupRobotGallery({cases, clock, roles, collections}) {
     el.setAttribute('aria-label',label);
   }
   const stage=find('#rr-stage'), cinema=find('.rr-cinema'), seek=find('.rr-controls input');
-  const play=find('.rr-play'), speed=find('.rr-speed'), audio=find('.rr-audio'), mode=find('.rr-mode');
+  const play=find('.rr-play'), speed=find('.rr-speed'), audio=find('.rr-audio');
   const take=find('.rr-take'), shortcut=find('.rr-shortcut');
   const last=groups.map(([,items])=>items[0]);
   let dispose=()=>{}, pairRate=2, soloRate=1, silent=false;
@@ -89,8 +87,8 @@ function setupRobotGallery({cases, clock, roles, collections}) {
       const takes=variations[index][id] || [];
       take.hidden=!takes.length;
       take.replaceChildren(...takes.map(([value,name])=>new Option(name,value)));
-      take.onchange=()=>load(take.value,index,index===0);
-      load(id,index,index===0);
+      take.onchange=()=>load(take.value,index);
+      load(id,index);
     }
     choices(box,labels,list.indexOf(last[index]),i=>choose(list[i]));
     choose(last[index]);
@@ -100,7 +98,8 @@ function setupRobotGallery({cases, clock, roles, collections}) {
     const word=status===null?'unconfirmed':status?'success':'failure';
     return '<span class="rr-verdict '+style+'" aria-label="'+label+' '+word+'">'+icon(label.toLowerCase())+label+'<i>'+icon(style)+'</i></span>';
   }
-  function load(id,index,paired) {
+  function load(id,index) {
+    const paired=index===0;
     dispose();
     const comparison=robotSwitchTasks[id];
     const pair=pairs[id], {ev,dur,title:clipTitle}=clips[id], user=ev.filter(e=>e[1]==='u');
@@ -111,15 +110,11 @@ function setupRobotGallery({cases, clock, roles, collections}) {
     shortcut.onclick=()=>{jump(Math.max(0,jumpCue-1.5));run()};
     const streams=[];
     let active=true, main, opening=true, round=0, lastEvent=-1;
-    stage.className=paired?'rr-split':index?'rr-solo rr-conversation':'rr-solo';
+    stage.className=paired?'rr-split':'rr-solo rr-conversation';
     let showDialogue,chatResize;
-    mode.before(take);
+    expand.before(take);
     stage.replaceChildren();
-    mode.hidden=index!==0;
     audio.hidden=paired;
-    mode.innerHTML=paired?icon('camera')+'SHINE demo':icon('pair')+'Compare';
-    mode.title=paired?'Watch the full SHINE recording with audio':'Compare with Direct π0.5';
-    mode.onclick=()=>load(id,index,!paired);
     if(paired && comparison) {
       dispose=mountRobotSwitch({task:comparison,stage,cinema,play,speed,icon,action,options:switchOptions});
       return;
@@ -153,43 +148,40 @@ function setupRobotGallery({cases, clock, roles, collections}) {
       main=streams[pair[0]>pair[1]?0:1];
     } else {
       const file='real-robot/clean/'+id;
-      const label=index===0?cases[id][1]:audioLabels[groups[1][1].indexOf(last[1])];
+      const label=audioLabels[groups[1][1].indexOf(last[1])];
       main=add(clips[id].voice,file,'SHINE',
-        '<div class="rr-label"><b><img src="brand/shine-mark.svg" alt="">SHINE</b><span class="rr-topic">'+label+'</span></div><div class="rr-subtitle"><b></b><span></span></div>');
+        '<div class="rr-label"><b><img src="brand/shine-mark.svg" alt="">SHINE</b><span class="rr-topic">'+label+'</span></div>');
       if(!take.hidden)find('.rr-topic').replaceWith(take);
-      if(index===1) {
-        const lines=ev.filter(([,who])=>who==='u'||who==='s');
-        find('.rr-subtitle').remove();
-        const chat=document.createElement('div');
-        chat.className='rr-chat';
-        chat.setAttribute('role','region');
-        chat.setAttribute('aria-label','Spoken dialogue');
-        const turns=lines.map(([time,who,text])=>{
-          const person=who==='u', button=document.createElement('button');
-          button.type='button';
-          button.className='rr-turn '+(person?'rr-person':'rr-shine');
-          button.innerHTML='<img alt="" src="brand/'+(person?'chat-user':'shine-mark')+'.svg">'+
-            '<span><b>'+(person?'You':'SHINE')+'<time>'+clock(time)+'</time></b></span>';
-          button.lastChild.append(text);
-          button.onclick=()=>{jump(Math.max(0,time-(person ? .48 : .18)));run()};
-          chat.append(button);
-          return button;
+      const lines=ev;
+      const chat=document.createElement('div');
+      chat.className='rr-chat';
+      chat.setAttribute('role','region');
+      chat.setAttribute('aria-label','Spoken dialogue');
+      const turns=lines.map(([time,who,text])=>{
+        const person=who==='u', button=document.createElement('button');
+        button.type='button';
+        button.className='rr-turn '+(person?'rr-person':'rr-shine');
+        button.innerHTML='<img alt="" src="brand/'+(person?'chat-user':'shine-mark')+'.svg">'+
+          '<span><b>'+(person?'You':'SHINE')+'<time>'+clock(time)+'</time></b></span>';
+        button.lastChild.append(text);
+        button.onclick=()=>{jump(Math.max(0,time-(person ? .48 : .18)));run()};
+        chat.append(button);
+        return button;
+      });
+      stage.append(chat);
+      chatResize=new ResizeObserver(()=>{chat.scrollTop=chat.scrollHeight});
+      chatResize.observe(chat);
+      showDialogue=t=>{
+        const current=Math.max(0,lines.findLastIndex(([time])=>time<=t+.025));
+        if(current===lastEvent)return;
+        lastEvent=current;
+        turns.forEach((b,i)=>{
+          b.hidden=i>current;
+          if(i===current)b.setAttribute('aria-current','true');
+          else b.removeAttribute('aria-current');
         });
-        stage.append(chat);
-        chatResize=new ResizeObserver(()=>{chat.scrollTop=chat.scrollHeight});
-        chatResize.observe(chat);
-        showDialogue=t=>{
-          const current=Math.max(0,lines.findLastIndex(([time])=>time<=t+.025));
-          if(current===lastEvent)return;
-          lastEvent=current;
-          turns.forEach((b,i)=>{
-            b.hidden=i>current;
-            if(i===current)b.setAttribute('aria-current','true');
-            else b.removeAttribute('aria-current');
-          });
-          chat.scrollTop=chat.scrollHeight;
-        };
-      }
+        chat.scrollTop=chat.scrollHeight;
+      };
       // QA and the short clarification exchange have no manipulation verdict.
       if(!['A8','clarify'].includes(id)) {
         const badges=document.createElement('div');
@@ -198,12 +190,12 @@ function setupRobotGallery({cases, clock, roles, collections}) {
         main.parentElement.append(badges);
       }
     }
-    if(index===0) {
+    if(paired) {
       const caption=document.createElement('div');
       caption.className='rr-contract';
       caption.innerHTML='<div><b>Original</b><span></span><b>Revised</b><strong></strong></div>';
       caption.querySelector('span').textContent=user[0][2];
-      caption.querySelector('strong').textContent=comparison?.revised ?? pair[2];
+      caption.querySelector('strong').textContent=pair[2];
       stage.append(caption);
     }
     const duration=paired?Math.max(pair[0],pair[1]):dur;
@@ -233,16 +225,7 @@ function setupRobotGallery({cases, clock, roles, collections}) {
         return;
       }
       main.parentElement.classList.toggle('rr-done', t>=clips[id].placed);
-      if(showDialogue){showDialogue(t);return}
-      // Keep a spoken line visible if a near-simultaneous subgoal arrives.
-      let n=opening?0:ev.findLastIndex(([start,who,,end])=>who!=='g' && start<=t && t<end);
-      if(n<0 && t<clips[id].placed)n=ev.findLastIndex(([start,who])=>who==='g' && start<=t);
-      find('.rr-subtitle').hidden=n<0;
-      if(n<0)return;
-      if(n===lastEvent)return;
-      lastEvent=n;
-      find('.rr-subtitle b').textContent=roles[ev[n][1]];
-      find('.rr-subtitle span').textContent=ev[n][2];
+      showDialogue(t);
     }
     function jump(t) {
       opening=false;

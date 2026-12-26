@@ -1,15 +1,30 @@
 /* Each recording has its own clock, controls and revision state. */
+#real-robot .rr-cases[data-group=switch] {
+  padding:4px;gap:4px;border-radius:13px;background:color-mix(in srgb,var(--line) 70%,var(--card));margin-bottom:14px;
+}
+#real-robot .rr-cases[data-group=switch] button {
+  border:0;border-radius:9px;background:transparent;color:var(--mute);padding-inline:3px;
+}
+#real-robot .rr-cases[data-group=switch] button:hover {background:var(--card);color:var(--violet);transform:none}
 #real-robot .rr-cases[data-group=switch] button[aria-pressed=true] {
+  color:white;
   background:linear-gradient(120deg,#7246db,#5728b6);box-shadow:0 4px 12px #4a1eaa20;
 }
+.rr-independent:not(:fullscreen,.rr-wide) {
+  background:var(--card);border-radius:18px;overflow:hidden;
+  box-shadow:0 0 0 1px var(--line),0 12px 32px -14px #21144424;
+}
 #rr-stage.rr-dual {
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;
   color:var(--ink);background:none;overflow:visible;cursor:auto;border-radius:0;
 }
 .rr-track {
-  position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
-  border-radius:18px;box-shadow:0 5px 18px #24165408;
+  position:relative;overflow:hidden;background:var(--card);
   --accent:#ded4ff;--cue:#995207;--cue-bg:#fff3dc;
+}
+.rr-track+.rr-track:before {
+  content:"";position:absolute;z-index:2;inset:0 auto 0 0;width:1px;
+  background:var(--line);pointer-events:none;
 }
 .rr-track[data-phase=revised] {--accent:#7cf8dc}
 .rr-track[data-phase=switch] {--accent:#ffdc8e}
@@ -79,7 +94,13 @@
 #real-robot .rr-cue {margin-left:auto;background:var(--cue-bg);color:var(--cue);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.4;font-weight:620}
 #real-robot .rr-cue svg,#real-robot .rr-single svg {width:17px;height:17px}
 #real-robot .rr-cue:hover {box-shadow:inset 0 0 0 1px #e6ad55}
-.rr-independent .rr-controls {gap:8px;padding-top:14px}
+.rr-independent .rr-controls {
+  gap:8px;padding:11px 16px;flex-wrap:wrap;border-top:1px solid var(--line);
+  background:color-mix(in srgb,var(--lav) 46%,var(--card));
+}
+.rr-independent:is(:fullscreen,.rr-wide) .rr-controls {background:var(--card)}
+.rr-independent .rr-speed,.rr-independent .rr-take {cursor:pointer}
+.rr-independent .rr-controls button:focus-visible {outline-offset:-2px}
 .rr-independent .rr-controls :is(time,input) {display:none}
 #real-robot .rr-independent .rr-play {padding:7px 15px;gap:6px;border-radius:10px;background:var(--violet);color:var(--bg);font-size:14px;font-weight:640}
 #real-robot .rr-independent .rr-play:hover {background:#5424b8;color:white}
@@ -111,8 +132,6 @@
   #real-robot .rr-cue {font-size:12px;padding:6px}
 }
 @container(max-width:700px) {
-  #rr-stage.rr-dual {gap:8px}
-  .rr-track {border-radius:12px}
   .rr-picture {aspect-ratio:auto}
   .rr-buffer {top:19cqw;font-size:11px;padding:4px 7px}
   .rr-picture:after {bottom:auto;aspect-ratio:4/3;background:linear-gradient(#100e25aa,transparent 35%,transparent 80%,#171529)}
@@ -136,7 +155,7 @@
   .rr-checks>div+div {padding-left:0;border:0}
   .rr-checks>div {flex-direction:row;align-items:center;justify-content:space-between;min-height:24px}
   .rr-checks b {font-size:10px}
-  .rr-independent .rr-controls {gap:4px;flex-wrap:wrap;padding-top:10px}
+  .rr-independent .rr-controls {padding:8px;gap:4px}
   #real-robot .rr-independent .rr-play {font-size:12px;gap:3px;padding:5px 8px}
   #real-robot .rr-freeze {font-size:11px;gap:4px;padding:0}
   .rr-independent .rr-speed {margin-left:auto}
@@ -149,7 +168,7 @@
   .rr-local {justify-content:center}
   #real-robot .rr-independent .rr-controls .rr-mode {display:inline-flex;font-size:12px;gap:5px}
   #real-robot .rr-independent .rr-controls .rr-mode svg {display:inline-block}
-  #real-robot .rr-freeze {order:9;margin:0 0 0 auto}
+  #real-robot .rr-freeze {order:9;margin:0}
   #real-robot .rr-independent .rr-controls .rr-restart {display:flex}
   .rr-independent .rr-take {order:8;max-width:45%;margin-left:0!important}
   .rr-independent .rr-controls {justify-content:space-between}
@@ -165,4 +184,47 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .rr-track[data-phase=switch] :is(.rr-order,.rr-flash),.rr-track[data-phase=switch] .rr-picture:after {animation:none}
+}
+
+/* Pair-level jump uses the same amber accent as the two switch markers. */
+#real-robot .rr-controls .rr-together {
+  color:#884805;background:#fff3dc;box-shadow:inset 0 0 0 1px #edbd7190;
+  padding:6px 12px;gap:6px;border-radius:10px;font-size:14px;font-weight:620;white-space:nowrap;
+}
+#real-robot .rr-controls .rr-together:hover {box-shadow:inset 0 0 0 1px #de9630}
+#real-robot .rr-controls .rr-together svg {width:18px;height:18px}
+[data-mode=dark] #real-robot .rr-controls .rr-together,
+#real-robot .rr-cinema:is(:fullscreen,.rr-wide) .rr-together {background:#453525;color:#ffdb90}
+.rr-pairing .rr-track[data-phase=switch] .rr-flash {display:none}
+.rr-pairing .rr-track[data-phase=switch] .rr-picture:after {animation:none;box-shadow:none}
+.rr-buffer {text-align:center}
+#real-robot .rr-buffer button {
+  pointer-events:auto;margin-left:7px;display:inline-block;color:#ffda92;
+  font-weight:650;text-decoration:underline;text-underline-offset:3px;padding:3px;
+}
+@container(max-width:940px){
+  #real-robot .rr-controls .rr-together {padding:6px 8px;font-size:13px;gap:4px}
+  .rr-independent .rr-controls {gap:5px}
+}
+@container(max-width:700px){
+  #real-robot .rr-controls .rr-together {font-size:12px;padding:5px 7px;gap:3px}
+  #real-robot .rr-controls .rr-together svg {width:15px;height:15px}
+  .rr-buffer {width:max-content;max-width:94%}
+}
+@container(max-width:470px){
+  #real-robot .rr-independent .rr-controls .rr-mode {order:7;padding-inline:2px}
+  .rr-independent .rr-controls:before {content:"";order:5;flex-basis:100%;height:0}
+  .rr-independent .rr-controls .rr-restart {margin-left:auto}
+  .rr-independent .rr-controls .rr-speed {order:6;margin-left:0}
+  .rr-independent .rr-controls .rr-expand {margin-left:0}
+  #real-robot .rr-independent .rr-controls .rr-take {order:10;max-width:100%}
+  .rr-independent .rr-controls:has(.rr-take:not([hidden])) .rr-speed {order:3;margin-left:auto}
+  .rr-independent .rr-controls:has(.rr-take:not([hidden])) .rr-expand {order:4}
+}
+@container(max-width:345px){
+  #real-robot .rr-independent .rr-controls .rr-together {font-size:11px;padding-inline:6px}
+  #real-robot .rr-independent .rr-together svg {display:none}
+  #real-robot .rr-independent .rr-controls .rr-mode svg {display:inline-block}
+  #real-robot .rr-independent .rr-controls .rr-take {max-width:84px}
+  .rr-independent .rr-controls {gap:2px;padding-inline:5px}
 }

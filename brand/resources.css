@@ -41,3 +41,18 @@
   .resources .pending-resource {gap:4px;font-size:12px;min-height:37px;padding:0 8px}
   #top .resources .pending-resource {padding-inline:10px}
 }
+
+#sections .nav-arxiv {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  color:var(--violet);font-weight:640;border-radius:9px;padding:7px 12px;
+  background:var(--shb);transition:color .18s,background .18s;
+}
+#sections .nav-arxiv:after {display:none}
+#sections .nav-arxiv:is(:hover,:focus-visible) {background:#6235c7;color:white}
+@media(min-width:861px) and (max-width:970px){
+  body>nav .w #sections {gap:11px}
+  #sections a {font-size:13px}
+}
+@media(max-width:860px){
+  #sections .nav-arxiv {justify-content:flex-start;padding:9px 14px}
+}

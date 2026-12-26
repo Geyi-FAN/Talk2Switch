@@ -245,10 +245,20 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
 
   const controls=cinema.querySelector('.rr-controls');
   const restart=controls.querySelector('.rr-restart');
+  const together=document.createElement('button');
+  together.className='rr-together';
+  function setPairing(waiting){
+    pairing=waiting;
+    cinema.classList.toggle('rr-pairing',waiting);
+    together.innerHTML=waiting?icon('pause')+'Cancel':icon('change')+'Both from switch';
+    together.title=waiting?'Cancel the shared start':'Play both videos together from their respective switch points';
+  }
+  play.after(together);
   const freeze=document.createElement('button');
   const details=document.createElement('details');
   const sides=[];
-  let active=true, frame;
+  let active=true, frame, pairing=false;
+  setPairing(false);
   cinema.classList.add('rr-independent');
   stage.className='rr-dual';
   stage.onclick=null;
@@ -263,7 +273,7 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
   speed.before(freeze);
   details.className='rr-how';
   details.innerHTML='<summary>How to read the comparison</summary><p></p><p></p>';
-  details.children[1].textContent='Each clip has its own timeline. Select its switch time to replay the preceding three seconds. Direct’s switch (≈) is estimated from the gripper and scene because there is no input log. '+
+  details.children[1].textContent='Both from switch starts each video at its own instruction change. The individual switch buttons include three seconds of lead-in. Direct’s switch (≈) is estimated from the gripper and scene because there is no input log. '+
     (task===robotSwitchTasks.VS3?'SHINE shows the instruction at 22 s. The logged acceptance is at 24.88 s.':'SHINE’s switch follows its recorded revision event.');
   details.children[2].textContent=task.rule+' The checks follow annotated events in these recordings. Each side reports its result at the end of its clip.';
   cinema.after(details);
@@ -274,6 +284,8 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
   }
   function draw(side,t){
     const {track,el}=side;
+    // WebKit can report a seek a fraction of a frame before the requested cue.
+    if(t<track.sw && track.sw-t<.001 && side.last>=track.sw)t=track.sw;
     const revised=t>=track.sw, hit=revised && t<track.sw+2.4;
     const phase=hit?'switch':revised?'revised':'original';
     if(el.dataset.phase!==phase){
@@ -300,10 +312,36 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
       action(s.button,state,({pause:'Pause',restart:'Replay',play:'Play'})[state]+' '+s.name);
     });
   }
+  // Wait for both seeks, including a cold start, then release both clocks in one turn.
+  function ready(s){
+    return s.pending==null && !s.video.seeking && s.video.readyState>=3;
+  }
+  function cancelPair(){
+    if(pairing)setPairing(false);
+  }
+  function releasePair(){
+    if(!active || !pairing || !sides.every(ready))return;
+    cancelPair();
+    sides.forEach(start);
+  }
+  together.onclick=()=>{
+    if(pairing){cancelPair();return}
+    setPairing(true);
+    sides.forEach(s=>{
+      s.video.pause();
+      jump(s,s.track.sw);
+      s.buffering();
+    });
+    releasePair();
+  };
   function jump(s,t){
     t=Math.min(s.track.end,Math.max(t,0));
     if(t===s.track.end)s.video.pause();
-    if(s.video.readyState || (!t && s.pending==null))s.video.currentTime=t;
+    if(s.video.error){
+      s.pending=t;
+      s.video.preload='auto';
+      s.video.load();
+    }else if(s.video.readyState || (!t && s.pending==null))s.video.currentTime=t;
     else {
       const loading=s.pending!=null;
       s.pending=t;
@@ -314,7 +352,7 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
   }
   function paint(s){
     const v=s.video;
-    if(v.seeking || s.pending!=null)return;
+    if(pairing || v.seeking || s.pending!=null || v.error)return;
     if(options.freeze && s.last<s.track.sw && v.currentTime>=s.track.sw){
       v.pause();
       jump(s,s.track.sw);
@@ -328,6 +366,7 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
   }
   function start(s){
     if(s.last>=s.track.end)jump(s,0);
+    else if(s.video.error)jump(s,s.last);
     s.video.playbackRate=options.rate;
     s.video.play().catch(err=>{
       if(!active||err.name==='AbortError')return;
@@ -345,7 +384,7 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
     el.innerHTML=`
       <div class="rr-picture">
         <video muted playsinline preload="none" aria-label="${name} · ${task.title}"></video>
-        <div class="rr-buffer">Loading…</div>
+        <div class="rr-buffer"><span>Loading…</span><button type="button" hidden>Retry</button></div>
         <div class="rr-start" aria-hidden="true">${icon('play')}</div>
         <div class="rr-model">${i?'<img src="brand/shine-mark.svg" alt="">':''}${name}<span hidden></span></div>
         <div class="rr-flash">${icon('change')} Instruction changed</div>
@@ -373,19 +412,42 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
     v.muted=true;
     v.setAttribute('data-aux','');
     v.poster=track.file+'.jpg?v=2';
-    v.src=track.file+'.mp4?v=2';
+    v.src=track.file+'.mp4?v=3';
     v.defaultPlaybackRate=options.rate;
     v.onloadedmetadata=()=>{
       if(!active||s.pending==null)return;
       v.currentTime=s.pending;
       s.pending=null;
     };
+    const retry=get('.rr-buffer button'), message=get('.rr-buffer span');
     function buffering(){
       if(!active)return;
-      const busy=s.pending!=null || v.seeking || (!v.paused && v.readyState<3);
+      const busy=!!v.error || s.pending!=null || v.seeking || ((!v.paused || pairing) && v.readyState<3);
       el.setAttribute('aria-busy',String(busy));
+      if(!busy || v.error){
+        clearTimeout(s.slow);
+        s.slow=null;
+        retry.hidden=!v.error;
+      }else if(!s.slow){
+        s.slow=setTimeout(()=>{retry.hidden=false},10000);
+      }
+      message.textContent=v.error?'Video unavailable':'Loading…';
     }
-    v.onwaiting=v.onseeking=v.onplaying=v.oncanplay=buffering;
+    s.buffering=buffering;
+    retry.onclick=e=>{
+      e.stopPropagation();
+      const resume=!pairing && (!v.paused || !!v.error);
+      clearTimeout(s.slow);
+      s.slow=null;
+      retry.hidden=true;
+      s.pending=s.last;
+      v.preload='auto';
+      v.load();
+      buffering();
+      if(resume)start(s);
+    };
+    v.onwaiting=v.onseeking=v.onplaying=v.onerror=buffering;
+    v.oncanplay=()=>{buffering();releasePair()};
     v.onplay=()=>{
       buffering();
       if(!active)return;
@@ -393,29 +455,41 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
       if(frame==null)frame=requestAnimationFrame(tick);
     };
     v.onpause=v.onseeked=v.onended=()=>{
-      if(active){buffering();paint(s);refresh()}
+      if(active){buffering();paint(s);refresh();releasePair()}
     };
-    v.onerror=()=>{
-      if(!active)return;
-      el.removeAttribute('aria-busy');
-      el.classList.remove('rr-ready');
-      s.cap.textContent='Video unavailable';
+    s.button.onclick=get('.rr-picture').onclick=()=>{
+      cancelPair();
+      if(v.paused)start(s);else v.pause();
     };
-    s.button.onclick=get('.rr-picture').onclick=()=>v.paused?start(s):v.pause();
-    s.seek.oninput=()=>jump(s,+s.seek.value);
+    s.seek.oninput=()=>{cancelPair();jump(s,+s.seek.value)};
     const cue=get('.rr-cue');
     cue.title='Replay '+name+' from 3 seconds before the switch';
     cue.setAttribute('aria-label',cue.title);
-    cue.onclick=()=>{jump(s,track.sw-3);start(s)};
+    cue.onclick=()=>{cancelPair();jump(s,track.sw-3);start(s)};
     draw(s,0);
   });
+  // Only warm the selected pair near the gallery. Respect data saver and slow connections.
+  const net=navigator.connection;
+  let observer;
+  if('IntersectionObserver' in window && !net?.saveData && !['slow-2g','2g'].includes(net?.effectiveType)){
+    observer=new IntersectionObserver(entries=>{
+      if(!active || !entries.some(e=>e.isIntersecting))return;
+      observer.disconnect();
+      sides.forEach(({video})=>{video.preload='auto'});
+    },{rootMargin:'480px 0px'});
+    observer.observe(stage);
+  }
   play.onclick=()=>{
+    cancelPair();
     if(sides.some(s=>!s.video.paused))sides.forEach(s=>s.video.pause());
     else if(sides.every(s=>s.last>=s.track.end))sides.forEach(start);
     else sides.forEach(s=>{if(s.last<s.track.end)start(s)});
   };
   action(restart,'restart','Restart both');
-  restart.onclick=()=>sides.forEach(s=>{jump(s,0);start(s)});
+  restart.onclick=()=>{
+    cancelPair();
+    sides.forEach(s=>{jump(s,0);start(s)});
+  };
   speed.onchange=()=>{
     options.rate=+speed.value;
     sides.forEach(s=>s.video.defaultPlaybackRate=s.video.playbackRate=options.rate);
@@ -431,6 +505,10 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
   refresh();
   return ()=>{
     active=false;
+    observer?.disconnect();
+    cancelPair();
+    together.remove();
+    sides.forEach(s=>clearTimeout(s.slow));
     cancelAnimationFrame(frame);
     document.removeEventListener('play',onMediaPlay,true);
     sides.forEach(({video})=>{video.pause();video.removeAttribute('src');video.load()});

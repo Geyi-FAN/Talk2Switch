@@ -200,6 +200,23 @@ const robotSwitchTasks = {
   }
 };
 
+// A fragment jump may wait for the rest of the page to load. Start the first pair
+// immediately on a direct visit and reuse these exact video elements in the player.
+const allowSwitchPreload=!navigator.connection?.saveData &&
+  !['slow-2g','2g'].includes(navigator.connection?.effectiveType);
+const switchVideoURL=track=>track.file+'.mp4?v=3';
+const initialSwitchPair=new Map();
+if(location.hash==='#real-robot' && allowSwitchPreload){
+  for(const track of robotSwitchTasks.VS1.sides){
+    const video=document.createElement('video');
+    video.muted=true;
+    video.playsInline=true;
+    video.preload='auto';
+    video.src=switchVideoURL(track);
+    initialSwitchPair.set(track,video);
+  }
+}
+
 function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
   function badge(e,text,tone=''){
    if(e.textContent!==text)e.textContent=text;
@@ -383,7 +400,6 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
     el.setAttribute('aria-label',name);
     el.innerHTML=`
       <div class="rr-picture">
-        <video muted playsinline preload="none" aria-label="${name} · ${task.title}"></video>
         <div class="rr-buffer"><span>Loading…</span><button type="button" hidden>Retry</button></div>
         <div class="rr-start" aria-hidden="true">${icon('play')}</div>
         <div class="rr-model">${i?'<img src="brand/shine-mark.svg" alt="">':''}${name}<span hidden></span></div>
@@ -403,7 +419,11 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
       </div>`;
     stage.append(el);
     const get=selector=>el.querySelector(selector);
-    const v=get('video');
+    const v=initialSwitchPair.get(track) || document.createElement('video');
+    initialSwitchPair.delete(track);
+    v.setAttribute('aria-label',name+' · '+task.title);
+    v.playsInline=true;
+    get('.rr-picture').prepend(v);
     const s={el,name,video:v,track,tag:get('.rr-order b'),instruction:get('.rr-order strong'),
       clock:get('.rr-model span'),cap:get('.rr-step span'),badges:el.querySelectorAll('.rr-checks b'),
       button:get('.rr-single'),stamp:get('time'),rail:get('.rr-rail'),seek:get('input')};
@@ -412,7 +432,10 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
     v.muted=true;
     v.setAttribute('data-aux','');
     v.poster=track.file+'.jpg?v=2';
-    v.src=track.file+'.mp4?v=3';
+    if(!v.hasAttribute('src') || v.error){
+      v.preload='none';
+      v.src=switchVideoURL(track);
+    }
     v.defaultPlaybackRate=options.rate;
     v.onloadedmetadata=()=>{
       if(!active||s.pending==null)return;
@@ -469,9 +492,8 @@ function mountRobotSwitch({task,stage,cinema,play,speed,icon,action,options}) {
     draw(s,0);
   });
   // Only warm the selected pair near the gallery. Respect data saver and slow connections.
-  const net=navigator.connection;
   let observer;
-  if('IntersectionObserver' in window && !net?.saveData && !['slow-2g','2g'].includes(net?.effectiveType)){
+  if('IntersectionObserver' in window && allowSwitchPreload){
     observer=new IntersectionObserver(entries=>{
       if(!active || !entries.some(e=>e.isIntersecting))return;
       observer.disconnect();
